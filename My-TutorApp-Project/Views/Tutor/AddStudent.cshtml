@@ -1,0 +1,52 @@
+﻿@model My_TutorApp_Project.Models.AddStudentViewModel
+@{
+    ViewData["Title"] = "Dodaj Ucznia";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Dodaj nowego ucznia</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="AddStudent" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Imię</label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="LastName" class="form-label">Nazwisko</label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="SubjectId" class="form-label">Przypisz do przedmiotu</label>
+                        <select asp-for="SubjectId" class="form-select">
+                            <option value="">-- Wybierz przedmiot --</option>
+                            @foreach (var sub in Model.AvailableSubjects)
+                            {
+                                <option value="@sub.Id">@sub.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="SubjectId" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Hasło tymczasowe dla ucznia</label>
+                        <input asp-for="Password" type="password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">Zapisz Ucznia</button>
+                    <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Powrót do panelu</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

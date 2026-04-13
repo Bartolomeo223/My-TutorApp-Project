@@ -1,0 +1,8 @@
+﻿namespace My_TutorApp_Project.Models
+{
+    public class TutorDashboardViewModel
+    {
+        public List<Subject> Subjects { get; set; } = new List<Subject>();
+        public List<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
+    }
+}
