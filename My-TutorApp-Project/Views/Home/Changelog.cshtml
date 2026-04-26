@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Dziennik Zmian (Changelog)";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Dziennik Zmian <span class="badge bg-primary fs-6 align-middle">v1.1.0</span></h2>
+    <hr />
+
+    <div class="timeline">
+        <div class="card mb-4 border-primary shadow-sm">
+            <div class="card-header bg-primary text-white d-flex justify-content-between">
+                <h5 class="mb-0">Wersja 1.1.0 - Panel Korepetytora</h5>
+                <small>Obecna wersja</small>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>[Nowość]</strong> Dodano <code>TutorController</code> zabezpieczony autoryzacją.</li>
+                    <li><strong>[Nowość]</strong> Dodano możliwość dodawania nowych przedmiotów.</li>
+                    <li><strong>[Nowość]</strong> Dodano mechanizm rejestracji nowych uczniów przez korepetytora.</li>
+                    <li><strong>[Nowość]</strong> Zbudowano stronę główną z szybką nawigacją i Changelogiem.</li>
+                    <li><strong>[Zmiana]</strong> Zaktualizowano pasek nawigacji o dynamiczne linki dla zalogowanych użytkowników.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mb-4 bg-light text-muted">
+            <div class="card-header d-flex justify-content-between">
+                <h5 class="mb-0">Wersja 1.0.0 - Fundamenty i Autoryzacja</h5>
+                <small>Zakończono</small>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>[Architektura]</strong> Skonfigurowano Entity Framework Core 10.0 i bazę LocalDB.</li>
+                    <li><strong>[Modele]</strong> Utworzono encje: User, Subject, Enrollment, Appointment, Material, Message.</li>
+                    <li><strong>[Bezpieczeństwo]</strong> Zaimplementowano Cookie Authentication oraz haszowanie haseł (SHA256).</li>
+                    <li><strong>[Interfejs]</strong> Utworzono formularze rejestracji i logowania.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

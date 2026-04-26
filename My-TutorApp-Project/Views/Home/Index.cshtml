@@ -1,8 +1,47 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Strona Główna";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold text-primary">My_TutorApp</h1>
+    <p class="lead text-muted">Twój nowoczesny system do zarządzania korepetycjami.</p>
+</div>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="row text-center g-4">
+            
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">Rozpocznij</h4>
+                        <p class="card-text text-muted">Zaloguj się lub utwórz nowe konto, aby zacząć pracę.</p>
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary w-100 mb-2">Zaloguj się</a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary w-100">Zarejestruj się</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">Szybka Nawigacja</h4>
+                        <p class="card-text text-muted">Przejdź bezpośrednio do funkcji systemu.</p>
+                        
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Tutor"))
+                        {
+                            <a asp-controller="Tutor" asp-action="Index" class="btn btn-success w-100 mb-2">Panel Korepetytora</a>
+                        }
+                        else
+                        {
+                            <button class="btn btn-success w-100 mb-2" disabled>Panel Korepetytora (Wymaga logowania)</button>
+                        }
+                        
+                        <a asp-controller="Home" asp-action="Changelog" class="btn btn-info text-white w-100">Zobacz Changelog</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
 </div>
