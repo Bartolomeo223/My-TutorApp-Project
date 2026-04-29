@@ -1,0 +1,57 @@
+﻿@model My_TutorApp_Project.Models.StudentDashboardViewModel
+@{
+    ViewData["Title"] = "Panel Ucznia";
+}
+
+<div class="container mt-4">
+    <h2>Witaj w Panelu Ucznia!</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8">
+            <h4 class="mb-3">Twoje zajęcia</h4>
+            
+            @if (Model.Enrollments.Any())
+            {
+                <div class="row">
+                    @foreach (var enrollment in Model.Enrollments)
+                    {
+                        <div class="col-md-6 mb-3">
+                            <div class="card shadow-sm border-info h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-info fw-bold">@enrollment.Subject.Name</h5>
+                                    <hr />
+                                    <p class="card-text mb-1">
+                                        <small class="text-muted">Twój Korepetytor:</small><br />
+                                        <strong>@enrollment.Tutor.Name @enrollment.Tutor.LastName</strong>
+                                    </p>
+                                    <p class="card-text">
+                                        <small class="text-muted">Kontakt:</small><br />
+                                        <a href="mailto:@enrollment.Tutor.Email" class="text-decoration-none">@enrollment.Tutor.Email</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning shadow-sm">
+                    Nie jesteś jeszcze przypisany do żadnego przedmiotu. Skontaktuj się ze swoim korepetytorem.
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm bg-light">
+                <div class="card-header bg-secondary text-white">
+                    Nadchodzące spotkania
+                </div>
+                <div class="card-body text-center text-muted p-5">
+                    <p class="mb-0">Moduł kalendarza wkrótce...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

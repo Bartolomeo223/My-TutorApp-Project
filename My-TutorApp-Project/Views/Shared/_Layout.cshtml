@@ -32,6 +32,12 @@
                                 <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="Tutor" asp-action="Index">Panel Korepetytora</a>
                             </li>
                         }
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Student"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-info fw-bold" asp-area="" asp-controller="Student" asp-action="Index">Panel Ucznia</a>
+                            </li>
+                        }
                     </ul>
 
                     <ul class="navbar-nav">
