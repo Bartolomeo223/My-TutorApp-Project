@@ -32,6 +32,13 @@ namespace My_TutorApp_Project.Controllers
                 .Include(e => e.Student)
                 .Include(e => e.Subject)
                 .Where(e => e.TutorId == tutorId)
+                .ToListAsync(),
+
+                Appointments = await _context.Appointments
+                .Include (a => a.Student)
+                .Include (a => a.Subject)
+                .Where(a => a.TutorId == tutorId && a.StartTime >= DateTime.Now)
+                .OrderBy(a => a.StartTime)
                 .ToListAsync()
             };
             return View(viewModel);
@@ -101,6 +108,68 @@ namespace My_TutorApp_Project.Controllers
             }
             //If smth goes wrong reload list
             model.AvailableSubjects = await _context.Subjects.ToListAsync();
+            return View(model);
+        }
+
+        //Appointment planning (GET)
+        [HttpGet]
+        public async Task<IActionResult> ScheduleAppointment()
+        {
+            var tutorId = GetCurrentUserId();
+
+            //Only student assigned to tutor
+            var myStudents = await _context.Enrollments
+                .Where(e => e.TutorId == tutorId)
+                .Select(e => e.Student)
+                .Distinct()
+                .ToListAsync();
+
+            //Subject connected to tutor
+            var mySubjects = await _context.Subjects.ToListAsync();
+
+            var viewModel = new ScheduleAppointmentViewModel
+            {
+                AvailableStudents = myStudents,
+                AvailableSubjects = mySubjects
+            };
+
+            return View(viewModel);
+        }
+
+        //Appointment planning (POST)
+        [HttpPost]
+        public async Task<IActionResult> ScheduleAppointment(ScheduleAppointmentViewModel model)
+        {
+            if(ModelState.IsValid)
+            {
+                var appointment = new Appointment
+                {
+                    TutorId = GetCurrentUserId(),
+                    StudentId = model.StudentId,
+                    SubjectId = model.StudentId,
+                    StartTime = model.StartTime,
+                    //one hour is default time for single lesson
+                    EndTime = model.StartTime.AddHours(1),
+                    Topic = model.Topic
+                };
+
+                _context.Appointments.Add(appointment);
+                await _context.SaveChangesAsync();
+
+                return RedirectToAction("Index");
+            }
+
+            var tutorId = GetCurrentUserId();
+
+            //if error occur, upload students/subject list again
+            model.AvailableStudents = await _context.Enrollments
+                .Where(e => e.TutorId == tutorId)
+                .Select(e => e.Student)
+                .Distinct()
+                .ToListAsync();
+
+            model.AvailableSubjects = await _context.Subjects.ToListAsync();
+
             return View(model);
         }
 

@@ -1,0 +1,57 @@
+﻿@model My_TutorApp_Project.Models.ScheduleAppointmentViewModel
+@{
+    ViewData["Title"] = "Zaplanuj Spotkanie";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow border-primary">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Zaplanuj nową lekcję</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="ScheduleAppointment" method="post">
+                    
+                    <div class="mb-3">
+                        <label asp-for="StudentId" class="form-label">Wybierz ucznia</label>
+                        <select asp-for="StudentId" class="form-select">
+                            <option value="">-- Wybierz z listy --</option>
+                            @foreach (var student in Model.AvailableStudents)
+                            { 
+                                <option value="@student.Id">@student.Name @student.LastName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="StudentId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="SubjectId" class="form-label">Wybierz przedmiot</label>
+                        <select asp-for="SubjectId" class="form-select">
+                            <option value="">-- Wybierz przedmiot --</option>
+                            @foreach (var subject in Model.AvailableSubjects)
+                            {
+                                <option value="@subject.Id">@subject.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="SubjectId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="StartTime" class="form-label">Data i godzina</label>
+                        <input asp-for="StartTime" type="datetime-local" class="form-control" />
+                        <span asp-validation-for="StartTime" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Topic" class="form-label">Temat zajęć</label>
+                        <input asp-for="Topic" type="text" class="form-control" placeholder="np. Ułamki zwykłe" />
+                        <span asp-validation-for="Topic" class="text-danger"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">Zapisz spotkanie</button>
+                    <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Anuluj</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

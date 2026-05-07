@@ -28,6 +28,13 @@ namespace My_TutorApp_Project.Controllers
                 .Include(e => e.Subject)
                 .Include(e => e.Tutor)
                 .Where(e => e.StudentId == studentId)
+                .ToListAsync(),
+
+                Appointments = await _context.Appointments
+                .Include(a => a.Tutor)
+                .Include(a => a.Subject)
+                .Where(a => a.StudentId == studentId && a.StartTime >= DateTime.Now)
+                .OrderBy(a => a.StartTime)
                 .ToListAsync()
             };
 

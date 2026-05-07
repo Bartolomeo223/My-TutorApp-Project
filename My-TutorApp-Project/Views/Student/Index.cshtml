@@ -42,14 +42,32 @@
                 </div>
             }
         </div>
-
         <div class="col-md-4">
-            <div class="card shadow-sm bg-light">
-                <div class="card-header bg-secondary text-white">
+            <div class="card shadow-sm border-warning">
+                <div class="card-header bg-warning text-dark fw-bold">
                     Nadchodzące spotkania
                 </div>
-                <div class="card-body text-center text-muted p-5">
-                    <p class="mb-0">Moduł kalendarza wkrótce...</p>
+                <div class="card-body p-0">
+                    @if (Model.Appointments.Any())
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var app in Model.Appointments)
+                            {
+                                <li class="list-group-item">
+                                    <strong>@app.StartTime.ToString("dd.MM.yyyy HH:mm")</strong><br />
+                                    <span class="badge bg-primary">@app.Subject.Name</span> z: @app.Tutor.Name @app.Tutor.LastName<br />
+                                    <small class="text-muted">Temat: @app.Topic</small>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <div class="p-4 text-muted text-center">
+                            <i class="fs-1 mb-2">📅</i>
+                            <p class="mb-0">Nie masz zaplanowanych żadnych zajęć.</p>
+                        </div>
+                    }
                 </div>
             </div>
         </div>
