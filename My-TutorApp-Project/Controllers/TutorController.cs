@@ -37,7 +37,7 @@ namespace My_TutorApp_Project.Controllers
                 Appointments = await _context.Appointments
                 .Include (a => a.Student)
                 .Include (a => a.Subject)
-                .Where(a => a.TutorId == tutorId && a.StartTime >= DateTime.Now)
+                .Where(a => a.TutorId == tutorId)
                 .OrderBy(a => a.StartTime)
                 .ToListAsync()
             };
@@ -170,6 +170,53 @@ namespace My_TutorApp_Project.Controllers
 
             model.AvailableSubjects = await _context.Subjects.ToListAsync();
 
+            return View(model);
+        }
+
+        //Closing lesson GET
+        [HttpGet]
+        public async Task<IActionResult> CompleteLesson(int id)
+        {
+            var appointment = await _context.Appointments
+                .Include(a => a.Student)
+                .Include(a => a.Subject)
+                .FirstOrDefaultAsync(a => a.Id == id && a.TutorId == GetCurrentUserId());
+
+            if (appointment == null || appointment.Status != AppointmentStatus.Scheduled)
+            {
+                return NotFound();
+            }
+
+            var viewModel = new CompleteLessonViewModel
+            {
+                AppointmentId = appointment.Id,
+                StudentName = $"{appointment.Student.Name}{appointment.Student.LastName}",
+                SubjectName = appointment.Subject.Name
+            };
+
+            return View(viewModel);
+        }
+
+        //Closing lesson POST
+        [HttpPost]
+        public async Task<IActionResult> CompleteLesson(CompleteLessonViewModel model)
+        {
+            if(ModelState.IsValid)
+            {
+                var appointment = await _context.Appointments
+                    .FirstOrDefaultAsync(a => a.Id == model.AppointmentId && a.TutorId == GetCurrentUserId());
+
+                if(appointment != null)
+                {
+                    //update data
+                    appointment.Status = AppointmentStatus.Completed;
+                    appointment.Grade = model.Grade;
+                    appointment.TutorNotes = model.TutorNotes;
+
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction("Index");
+                }
+            }
             return View(model);
         }
 

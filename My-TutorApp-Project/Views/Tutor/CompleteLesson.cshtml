@@ -1,0 +1,47 @@
+﻿@model My_TutorApp_Project.Models.CompleteLessonViewModel
+@{
+    ViewData["Title"] = "Podsumuj Lekcję";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow border-success">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Podsumowanie zajęć</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">
+                    Uczeń: <strong>@Model.StudentName</strong><br />
+                    Przedmiot: <strong>@Model.SubjectName</strong>
+                </p>
+
+                <form asp-action="CompleteLesson" method="post">
+                    <input type="hidden" asp-for="AppointmentId" />
+
+                    <div class="mb-3">
+                        <label asp-for="Grade" class="form-label">Ocena (Opcjonalnie)</label>
+                        <select asp-for="Grade" class="form-select">
+                            <option value="">-- Bez oceny --</option>
+                            <option value="6">6 - Celujący</option>
+                            <option value="5">5 - Bardzo dobry</option>
+                            <option value="4">4 - Dobry</option>
+                            <option value="3">3 - Dostateczny</option>
+                            <option value="2">2 - Dopuszczający</option>
+                            <option value="1">1 - Niedostateczny</option>
+                        </select>
+                        <span asp-validation-for="Grade" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="TutorNotes" class="form-label">Notatki z lekcji (Opcjonalnie)</label>
+                        <textarea asp-for="TutorNotes" class="form-control" rows="3" placeholder="Np. Uczeń dobrze opanował materiał. Zadano pracę domową z podręcznika."></textarea>
+                        <span asp-validation-for="TutorNotes" class="text-danger"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">Zakończ lekcję i zapisz</button>
+                    <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Anuluj</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

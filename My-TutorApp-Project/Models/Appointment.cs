@@ -5,26 +5,26 @@ namespace My_TutorApp_Project.Models
 {
     public class Appointment
     {
-        [Key]
         public int Id { get; set; }
+
+        public int TutorId { get; set; }
+        public User Tutor { get; set; }
+
+        public int StudentId { get; set; }
+        public User Student { get; set; }
+
+        public int SubjectId { get; set; }
+        public Subject Subject { get; set; }
 
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
-
-        [MaxLength(100)]
         public string Topic { get; set; } = string.Empty;
 
-        public string? PrivateTutorNote { get; set; }
+        public AppointmentStatus Status { get; set; } = AppointmentStatus.Scheduled;
 
-        public AppointmentStatus Status { get; set; }
+        [Range(1, 6)]
+        public int? Grade { get; set; }
 
-        public int TutorId { get; set; }
-        public virtual User Tutor { get; set; } = null!;
-
-        public int StudentId { get; set; }
-        public virtual User Student { get; set; } = null!;
-
-        public int SubjectId { get; set; }
-        public virtual Subject Subject { get; set; } = null!;
+        public string? TutorNotes { get; set; }
     }
 }

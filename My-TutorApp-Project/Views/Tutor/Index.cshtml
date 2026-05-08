@@ -56,12 +56,39 @@
                         </div>
                     </form>
 
-                    <ul class="list-group">
-                        @foreach (var subject in Model.Subjects)
+                    <ul class="list-group list-group-flush">
+                        @foreach (var app in Model.Appointments)
                         {
-                            <li class="list-group-item">@subject.Name</li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>@app.StartTime.ToString("dd.MM.yyyy HH:mm")</strong>
+                
+                                    @if (app.Status == My_TutorApp_Project.Models.AppointmentStatus.Completed)
+                                    {
+                                        <span class="badge bg-success ms-2">Zakończone</span>
+                                    }
+                                    else if (app.Status == My_TutorApp_Project.Models.AppointmentStatus.Cancelled)
+                                    {
+                                        <span class="badge bg-danger ms-2">Odwołane</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark ms-2">Zaplanowane</span>
+                                    }
+                                    <br />
+                                    <span class="badge bg-primary">@app.Subject.Name</span>
+                                    @app.Student.Name @app.Student.LastName<br />
+                                    <small class="text-muted">Temat: @app.Topic</small>
+                                </div>
+
+                                @if (app.Status == My_TutorApp_Project.Models.AppointmentStatus.Scheduled)
+                                {
+                                    <a asp-action="CompleteLesson" asp-route-id="@app.Id" class="btn btn-sm btn-outline-success mt-2">Podsumuj</a>
+                                }
+                            </li>
                         }
                     </ul>
+
                 </div>
             </div>
         </div>

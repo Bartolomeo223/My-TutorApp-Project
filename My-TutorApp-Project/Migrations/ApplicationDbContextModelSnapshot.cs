@@ -33,8 +33,8 @@ namespace My_TutorApp_Project.Migrations
                     b.Property<DateTime>("EndTime")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("PrivateTutorNote")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("Grade")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime2");
@@ -50,11 +50,13 @@ namespace My_TutorApp_Project.Migrations
 
                     b.Property<string>("Topic")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("TutorId")
                         .HasColumnType("int");
+
+                    b.Property<string>("TutorNotes")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 

@@ -1,10 +1,17 @@
-﻿namespace My_TutorApp_Project.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace My_TutorApp_Project.Models
 {
     public enum AppointmentStatus
     {
+        [Display(Name = "Zaplanowane")]
         Scheduled,
-        Cancelled,
-        Completed
+
+        [Display(Name = "Zakończone")]
+        Completed,
+
+        [Display(Name = "Odwołane")]
+        Cancelled
     }
 
 }
