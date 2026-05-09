@@ -25,17 +25,25 @@ namespace My_TutorApp_Project.Controllers
             var viewModel = new StudentDashboardViewModel
             {
                 Enrollments = await _context.Enrollments
-                .Include(e => e.Subject)
-                .Include(e => e.Tutor)
-                .Where(e => e.StudentId == studentId)
-                .ToListAsync(),
+                    .Include(e => e.Subject)
+                    .Include(e => e.Tutor)
+                    .Where(e => e.StudentId == studentId)
+                    .ToListAsync(),
 
-                Appointments = await _context.Appointments
-                .Include(a => a.Tutor)
-                .Include(a => a.Subject)
-                .Where(a => a.StudentId == studentId && a.StartTime >= DateTime.Now)
-                .OrderBy(a => a.StartTime)
-                .ToListAsync()
+                UpcomingAppointments = await _context.Appointments
+                    .Include(a => a.Tutor)
+                    .Include(a => a.Subject)
+                    .Where(a => a.StudentId == studentId && a.Status == AppointmentStatus.Scheduled)
+                    .OrderBy(a => a.StartTime)
+                    .ToListAsync(),
+
+                PastAppointments = await _context.Appointments
+                    .Include(a => a.Tutor)
+                    .Include(a => a.Subject)
+                    .Where(a => a.StudentId == studentId && a.Status != AppointmentStatus.Scheduled)
+                    .OrderByDescending(a => a.StartTime)
+                    .ToListAsync()
+
             };
 
             return View(viewModel);

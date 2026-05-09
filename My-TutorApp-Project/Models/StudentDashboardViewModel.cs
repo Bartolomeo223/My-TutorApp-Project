@@ -3,6 +3,9 @@
     public class StudentDashboardViewModel
     {
         public List<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
-        public List<Appointment> Appointments { get; set; } = new List<Appointment>();
+
+        public List<Appointment> UpcomingAppointments { get; set; } = new List<Appointment>();
+
+        public List<Appointment> PastAppointments { get; set; } = new List<Appointment>();
     }
 }
