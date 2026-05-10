@@ -22,6 +22,11 @@ namespace My_TutorApp_Project.Controllers
         {
             var studentId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
+            var subjectIds = await _context.Enrollments
+                .Where(e => e.StudentId == studentId)
+                .Select(e => e.SubjectId)
+                .ToListAsync();
+
             var viewModel = new StudentDashboardViewModel
             {
                 Enrollments = await _context.Enrollments
@@ -42,8 +47,14 @@ namespace My_TutorApp_Project.Controllers
                     .Include(a => a.Subject)
                     .Where(a => a.StudentId == studentId && a.Status != AppointmentStatus.Scheduled)
                     .OrderByDescending(a => a.StartTime)
-                    .ToListAsync()
+                    .ToListAsync(),
 
+                Materials = await _context.Materials
+                    .Include(m => m.Subject)
+                    .Include(m => m.Tutor)
+                    .Where(m => subjectIds.Contains(m.SubjectId))
+                    .OrderByDescending(m => m.CreatedAt)
+                    .ToListAsync()
             };
 
             return View(viewModel);

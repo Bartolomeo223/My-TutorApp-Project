@@ -13,6 +13,7 @@
                 <h4>Moi uczniowie</h4>
                 <a asp-action="AddStudent" class="btn btn-success">Dodaj nowego ucznia</a>
                 <a asp-action="ScheduleAppointment" class="btn btn-primary ms-2">Zaplanuj spotkanie</a>
+                <a asp-action="AddMaterial" class="btn btn-info text-white ms-2">Dodaj materiał</a>
             </div>
 
             @if (Model.Enrollments.Any())
@@ -114,6 +115,30 @@
                 else
                 {
                     <div class="p-3 text-muted text-center">Brak zaplanowanych zajęć.</div>
+                }
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">Moje Materiały Edukacyjne</div>
+            <div class="card-body p-0">
+                @if (Model.Materials.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var m in Model.Materials)
+                        {
+                            <li class="list-group-item">
+                                <span class="badge bg-secondary">@m.Subject.Name</span>
+                                <a href="@m.Url" target="_blank" class="fw-bold">@m.Title</a>
+                                <p class="small text-muted mb-0">@m.Description</p>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+
+                    <p class="p-3 mb-0 text-muted">Brak dodanych materiałów.</p>
                 }
             </div>
         </div>

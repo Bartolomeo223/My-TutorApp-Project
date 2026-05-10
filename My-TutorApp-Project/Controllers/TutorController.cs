@@ -35,10 +35,16 @@ namespace My_TutorApp_Project.Controllers
                 .ToListAsync(),
 
                 Appointments = await _context.Appointments
-                .Include (a => a.Student)
-                .Include (a => a.Subject)
+                .Include(a => a.Student)
+                .Include(a => a.Subject)
                 .Where(a => a.TutorId == tutorId)
                 .OrderBy(a => a.StartTime)
+                .ToListAsync(),
+
+                Materials = await _context.Materials
+                .Include(m => m.Subject)
+                .Where(m => m.TutorId == tutorId)
+                .OrderByDescending(m => m.CreatedAt)
                 .ToListAsync()
             };
             return View(viewModel);
@@ -217,6 +223,57 @@ namespace My_TutorApp_Project.Controllers
                     return RedirectToAction("Index");
                 }
             }
+            return View(model);
+        }
+
+        //Add Material GET
+        [HttpGet]
+        public async Task<IActionResult> AddMaterial()
+        {
+            var tutorId = GetCurrentUserId();
+
+            var mySubjects = await _context.Enrollments
+                .Where(e => e.TutorId == tutorId)
+                .Select(e => e.Subject)
+                .Distinct()
+                .ToListAsync();
+
+            var viewModel = new AddMaterialViewModel
+            {
+                AvailableSubjects = mySubjects
+            };
+
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddMaterial(AddMaterialViewModel model)
+        {
+            if(ModelState.IsValid)
+            {
+                var material = new Material
+                {
+                    SubjectId = model.SubjectId,
+                    TutorId = GetCurrentUserId(),
+                    Title = model.Title,
+                    Description = model.Description,
+                    Url = model.Url,
+                    CreatedAt = DateTime.Now
+                };
+
+                _context.Materials.Add(material);
+                await _context.SaveChangesAsync();
+
+                return RedirectToAction("Index");
+            }
+
+            var tutorId = GetCurrentUserId();
+            model.AvailableSubjects = await _context.Enrollments
+                .Where(e => e.TutorId == tutorId)
+                .Select (e => e.Subject)
+                .Distinct()
+                .ToListAsync();
+
             return View(model);
         }
 

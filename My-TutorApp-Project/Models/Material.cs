@@ -4,18 +4,23 @@ namespace My_TutorApp_Project.Models
 {
     public class Material
     {
-        [Key]
         public int Id { get; set; }
 
-        [Required, MaxLength(255)]
-        public string FileName { get; set; } = string.Empty;
+        [Required(ErrorMessage = "Tytuł jest wymagany.")]
+        public string Title { get; set; } = string.Empty;
 
-        [Required]
-        public string FilePath { get; set; } = string.Empty;
+        public string? Description { get; set; }
 
-        public DateTime UploadedAt { get; set; } = DateTime.Now;
+        [Required(ErrorMessage = "Link (URL) jest wymagany.")]
+        [Url(ErrorMessage = "Podaj prawidłowy adres URL.")]
+        public string Url { get; set; } = string.Empty;
+
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public int SubjectId { get; set; }
-        public virtual Subject Subject { get; set; } = null!;
+        public Subject? Subject { get; set; }
+
+        public int TutorId { get; set; }
+        public User? Tutor { get; set; }
     }
 }

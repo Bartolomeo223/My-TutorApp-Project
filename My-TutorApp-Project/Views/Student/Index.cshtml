@@ -41,7 +41,31 @@
                     Nie jesteś jeszcze przypisany do żadnego przedmiotu. Skontaktuj się ze swoim korepetytorem.
                 </div>
             }
-        </div>
+        </div
+
+        <div class="card mt-4 shadow-sm border-primary">
+    <div class="card-header bg-primary text-white">Materiały do nauki</div>
+    <div class="card-body">
+        @if (Model.Materials.Any())
+        {
+            <div class="list-group">
+                @foreach (var m in Model.Materials)
+                {
+                    <a href="@m.Url" target="_blank" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">@m.Title</h5>
+                            <small class="text-muted">Dodane przez: @m.Tutor.Name</small>
+                        </div>
+                        <p class="mb-1">@m.Description</p>
+                        <small class="text-primary">@m.Subject.Name</small>
+                    </a>
+                }
+            </div>
+        }
+        else { <div class="alert alert-light">Twój korepetytor nie dodał jeszcze żadnych materiałów.</div> }
+    </div>
+</div>
+
         <div class="col-md-4">
             <div class="card shadow-sm border-warning mb-4">
                 <div class="card-header bg-warning text-dark fw-bold">
