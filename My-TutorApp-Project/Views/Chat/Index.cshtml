@@ -1,0 +1,41 @@
+﻿@model My_TutorApp_Project.Models.InboxViewModel
+@{
+    ViewData["Title"] = "Wiadomości";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Skrzynka odbiorcza</h4>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.Contacts.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var contact in Model.Contacts)
+                            {
+                                <a asp-action="Conversation" asp-route-id="@contact.Id" class="list-group-item list-group-item-action d-flex align-items-center">
+                                    <div class="bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                                        @contact.Name.Substring(0, 1)@contact.LastName.Substring(0, 1)
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">@contact.Name @contact.LastName</h6>
+                                        <small class="text-muted">Kliknij, aby otworzyć czat</small>
+                                    </div>
+                                </a>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="p-4 text-center text-muted">
+                            Nie masz jeszcze nikogo na liście kontaktów.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

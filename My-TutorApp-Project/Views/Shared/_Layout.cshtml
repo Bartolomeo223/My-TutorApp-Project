@@ -44,6 +44,12 @@
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-primary fw-bold" asp-area="" asp-controller="Chat" asp-action="Index">Wiadomości</a>
+                            </li>
+                        }
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
                                 <span class="nav-link text-dark">Witaj, @User.Identity.Name!</span>
                             </li>
                             <li class="nav-item">

@@ -1,0 +1,46 @@
+﻿@using System.Security.Claims
+@model My_TutorApp_Project.Models.ConversationViewModel
+@{
+    ViewData["Title"] = "Czat z " + Model.TargetUser.Name;
+    var currentUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Czat: @Model.TargetUser.Name @Model.TargetUser.LastName</h5>
+            <a asp-action="Index" class="btn btn-sm btn-outline-light">Powrót do listy</a>
+        </div>
+        
+        <div class="card-body" style="height: 400px; overflow-y: auto; background-color: #f8f9fa; display: flex; flex-direction: column;">
+            @if (!Model.Messages.Any())
+            {
+                <div class="text-center text-muted mt-auto mb-auto">Brak wiadomości. Napisz coś!</div>
+            }
+            else
+            {
+                foreach (var msg in Model.Messages)
+                {
+                    bool isMine = msg.SenderId == currentUserId;
+                    
+                    <div class="d-flex mb-3 @(isMine ? "justify-content-end" : "justify-content-start")">
+                        <div class="p-3 rounded-3 shadow-sm @(isMine ? "bg-primary text-white" : "bg-white border")" style="max-width: 75%;">
+                            <div class="mb-1">@msg.Content</div>
+                            <div class="text-end" style="font-size: 0.75rem; opacity: 0.8;">
+                                @msg.SentAt.ToString("HH:mm, dd.MM")
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        
+        <div class="card-footer bg-white">
+            <form asp-action="SendMessage" method="post" class="d-flex">
+                <input type="hidden" name="targetUserId" value="@Model.TargetUser.Id" />
+                <input type="text" name="messageContent" class="form-control me-2" placeholder="Napisz wiadomość..." required autocomplete="off" />
+                <button type="submit" class="btn btn-primary">Wyślij</button>
+            </form>
+        </div>
+    </div>
+</div>
