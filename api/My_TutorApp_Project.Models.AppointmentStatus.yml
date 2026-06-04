@@ -1,0 +1,198 @@
+### YamlMime:ManagedReference
+items:
+- uid: My_TutorApp_Project.Models.AppointmentStatus
+  commentId: T:My_TutorApp_Project.Models.AppointmentStatus
+  id: AppointmentStatus
+  parent: My_TutorApp_Project.Models
+  children:
+  - My_TutorApp_Project.Models.AppointmentStatus.Cancelled
+  - My_TutorApp_Project.Models.AppointmentStatus.Completed
+  - My_TutorApp_Project.Models.AppointmentStatus.Scheduled
+  langs:
+  - csharp
+  - vb
+  name: AppointmentStatus
+  nameWithType: AppointmentStatus
+  fullName: My_TutorApp_Project.Models.AppointmentStatus
+  type: Enum
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/AppointmentStatus.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: AppointmentStatus
+    path: My-TutorApp-Project/Models/AppointmentStatus.cs
+    startLine: 8
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: >-
+    Defines the possible lifecycle states of a scheduled lesson (appointment).
+
+    Uses DataAnnotations to provide localized Polish names for UI rendering.
+  example: []
+  syntax:
+    content: public enum AppointmentStatus
+    content.vb: Public Enum AppointmentStatus
+- uid: My_TutorApp_Project.Models.AppointmentStatus.Scheduled
+  commentId: F:My_TutorApp_Project.Models.AppointmentStatus.Scheduled
+  id: Scheduled
+  parent: My_TutorApp_Project.Models.AppointmentStatus
+  langs:
+  - csharp
+  - vb
+  name: Scheduled
+  nameWithType: AppointmentStatus.Scheduled
+  fullName: My_TutorApp_Project.Models.AppointmentStatus.Scheduled
+  type: Field
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/AppointmentStatus.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: Scheduled
+    path: My-TutorApp-Project/Models/AppointmentStatus.cs
+    startLine: 13
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: The lesson is planned for the future and is currently active.
+  example: []
+  syntax:
+    content: >-
+      [Display(Name = "Zaplanowane")]
+
+      Scheduled = 0
+    return:
+      type: My_TutorApp_Project.Models.AppointmentStatus
+    content.vb: >-
+      <Display(Name:="Zaplanowane")>
+
+      Scheduled = 0
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.DisplayAttribute
+    ctor: System.ComponentModel.DataAnnotations.DisplayAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: Name
+      type: System.String
+      value: Zaplanowane
+- uid: My_TutorApp_Project.Models.AppointmentStatus.Completed
+  commentId: F:My_TutorApp_Project.Models.AppointmentStatus.Completed
+  id: Completed
+  parent: My_TutorApp_Project.Models.AppointmentStatus
+  langs:
+  - csharp
+  - vb
+  name: Completed
+  nameWithType: AppointmentStatus.Completed
+  fullName: My_TutorApp_Project.Models.AppointmentStatus.Completed
+  type: Field
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/AppointmentStatus.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: Completed
+    path: My-TutorApp-Project/Models/AppointmentStatus.cs
+    startLine: 20
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: >-
+    The lesson has successfully taken place. 
+
+    Once in this state, tutors can typically assign grades and add notes.
+  example: []
+  syntax:
+    content: >-
+      [Display(Name = "Zakończone")]
+
+      Completed = 1
+    return:
+      type: My_TutorApp_Project.Models.AppointmentStatus
+    content.vb: >-
+      <Display(Name:="Zakończone")>
+
+      Completed = 1
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.DisplayAttribute
+    ctor: System.ComponentModel.DataAnnotations.DisplayAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: Name
+      type: System.String
+      value: Zakończone
+- uid: My_TutorApp_Project.Models.AppointmentStatus.Cancelled
+  commentId: F:My_TutorApp_Project.Models.AppointmentStatus.Cancelled
+  id: Cancelled
+  parent: My_TutorApp_Project.Models.AppointmentStatus
+  langs:
+  - csharp
+  - vb
+  name: Cancelled
+  nameWithType: AppointmentStatus.Cancelled
+  fullName: My_TutorApp_Project.Models.AppointmentStatus.Cancelled
+  type: Field
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/AppointmentStatus.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: Cancelled
+    path: My-TutorApp-Project/Models/AppointmentStatus.cs
+    startLine: 26
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: The lesson was aborted or cancelled by either the tutor or the student.
+  example: []
+  syntax:
+    content: >-
+      [Display(Name = "Odwołane")]
+
+      Cancelled = 2
+    return:
+      type: My_TutorApp_Project.Models.AppointmentStatus
+    content.vb: >-
+      <Display(Name:="Odwołane")>
+
+      Cancelled = 2
+  attributes:
+  - type: System.ComponentModel.DataAnnotations.DisplayAttribute
+    ctor: System.ComponentModel.DataAnnotations.DisplayAttribute.#ctor
+    arguments: []
+    namedArguments:
+    - name: Name
+      type: System.String
+      value: Odwołane
+references:
+- uid: My_TutorApp_Project.Models
+  commentId: N:My_TutorApp_Project.Models
+  href: My_TutorApp_Project.html
+  name: My_TutorApp_Project.Models
+  nameWithType: My_TutorApp_Project.Models
+  fullName: My_TutorApp_Project.Models
+  spec.csharp:
+  - uid: My_TutorApp_Project
+    name: My_TutorApp_Project
+    href: My_TutorApp_Project.html
+  - name: .
+  - uid: My_TutorApp_Project.Models
+    name: Models
+    href: My_TutorApp_Project.Models.html
+  spec.vb:
+  - uid: My_TutorApp_Project
+    name: My_TutorApp_Project
+    href: My_TutorApp_Project.html
+  - name: .
+  - uid: My_TutorApp_Project.Models
+    name: Models
+    href: My_TutorApp_Project.Models.html
+- uid: My_TutorApp_Project.Models.AppointmentStatus
+  commentId: T:My_TutorApp_Project.Models.AppointmentStatus
+  parent: My_TutorApp_Project.Models
+  href: My_TutorApp_Project.Models.AppointmentStatus.html
+  name: AppointmentStatus
+  nameWithType: AppointmentStatus
+  fullName: My_TutorApp_Project.Models.AppointmentStatus

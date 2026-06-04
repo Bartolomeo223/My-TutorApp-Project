@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title> | My-TutorApp API </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content=" | My-TutorApp API ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Bartolomeo223/My-TutorApp-Project/blob/main/My-TutorApp-Project/docs/use-case-diagram.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="My-TutorApp Documentation">
+            My-TutorApp Documentation
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+
+<p>flowchart LR
+%% Defining Actors (represented as circles)
+Tutor((Tutor))
+Student((Student))</p>
+<pre><code>%% System Boundary
+subgraph EduConnect [EduConnect Platform]
+    direction TB
+    
+    %% General Use Cases
+    UC_Auth([Log In / Register])
+    UC_Chat([Use Live Messenger])
+    
+    %% Tutor Specific Use Cases
+    UC_ManageSubjects([Add &amp; Manage Subjects])
+    UC_ManageStudents([Enroll Students])
+    UC_Schedule([Schedule Appointments])
+    UC_Complete([Complete Lesson &amp; Assign Grade])
+    UC_ShareMaterials([Share Educational Materials])
+    UC_TutorDash([View Tutor Dashboard])
+    
+    %% Student Specific Use Cases
+    UC_StudentDash([View Upcoming Lessons])
+    UC_ViewHistory([View Lesson History &amp; Grades])
+    UC_AccessMaterials([Access Shared Materials])
+end
+
+%% Relationships for Tutor
+Tutor ===&gt; UC_Auth
+Tutor ---&gt; UC_TutorDash
+Tutor ---&gt; UC_ManageSubjects
+Tutor ---&gt; UC_ManageStudents
+Tutor ---&gt; UC_Schedule
+Tutor ---&gt; UC_Complete
+Tutor ---&gt; UC_ShareMaterials
+Tutor ---&gt; UC_Chat
+
+%% Relationships for Student
+Student ===&gt; UC_Auth
+Student ---&gt; UC_StudentDash
+Student ---&gt; UC_ViewHistory
+Student ---&gt; UC_AccessMaterials
+Student ---&gt; UC_Chat
+
+%% Internal Includes/Extends (Optional for better logic)
+UC_Complete -.-&gt; |includes| UC_ViewHistory
+UC_ShareMaterials -.-&gt; |includes| UC_AccessMaterials
+
+%% Styling
+classDef actorStyle fill:#f9f9f9,stroke:#333,stroke-width:2px,color:#000;
+classDef useCaseStyle fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000,rx:15px,ry:15px;
+classDef systemStyle fill:#ffffff,stroke:#757575,stroke-width:2px,stroke-dasharray: 5 5;
+
+class Tutor,Student actorStyle;
+class UC_Auth,UC_Chat,UC_ManageSubjects,UC_ManageStudents,UC_Schedule,UC_Complete,UC_ShareMaterials,UC_TutorDash,UC_StudentDash,UC_ViewHistory,UC_AccessMaterials useCaseStyle;
+class EduConnect systemStyle;
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Bartolomeo223/My-TutorApp-Project/blob/main/My-TutorApp-Project/docs/use-case-diagram.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

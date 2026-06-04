@@ -3,66 +3,130 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - My_TutorApp_Project</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - EduConnect</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/My_TutorApp_Project.styles.css" asp-append-version="true" />
+
+    <style>
+            /* Szybkie nadpisanie domyślnych styli bazowych wprost w layoucie dla pewności */
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: #f8f9fa; /* Bardzo jasny szary, lepszy niż czysta biel */
+                color: #333;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh; /* Flexbox trick: stopka zawsze na dole */
+            }
+
+            .navbar {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+                border-bottom: none !important;
+            }
+
+            .navbar-brand {
+                font-weight: 700;
+                color: #0d6efd !important; /* Głęboki niebieski Bootstrapa */
+                letter-spacing: -0.5px;
+            }
+
+            .nav-link {
+                font-weight: 500;
+                transition: color 0.2s ease-in-out;
+            }
+
+                .nav-link:hover {
+                    color: #0d6efd !important;
+                }
+
+            main {
+                flex: 1; /* Cześć zajmująca całą dostępną przestrzeń (wypycha stopkę) */
+            }
+    </style>
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">My_TutorApp_Project</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+        <nav class="navbar navbar-expand-sm navbar-light bg-white mb-4 py-3">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-graduation-cap text-primary fs-4"></i>
+                    EduConnect
+                </a>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-center">
+                    
+                    <ul class="navbar-nav flex-grow-1 ms-4 gap-2">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Strona Główna</a>
+                            <a class="nav-link text-secondary" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="fa-solid fa-house me-1"></i> Główna
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-info fw-bold" asp-area="" asp-controller="Home" asp-action="Changelog">Changelog</a>
-                        </li>
+                        
                         @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Tutor"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="Tutor" asp-action="Index">Panel Korepetytora</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Tutor" asp-action="Index">
+                                    <i class="fa-solid fa-chalkboard-user me-1 text-primary"></i> Panel Korepetytora
+                                </a>
                             </li>
                         }
                         @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Student"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-info fw-bold" asp-area="" asp-controller="Student" asp-action="Index">Panel Ucznia</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Student" asp-action="Index">
+                                    <i class="fa-solid fa-book-open-reader me-1 text-info"></i> Panel Ucznia
+                                </a>
                             </li>
                         }
                     </ul>
 
-                    <ul class="navbar-nav">
+                    <ul class="navbar-nav gap-3 align-items-center">
+                        <li class="nav-item me-2">
+                            <a class="nav-link text-muted" asp-area="" asp-controller="Home" asp-action="Changelog">
+                                <i class="fa-solid fa-code-branch"></i> Wersje
+                            </a>
+                        </li>
+
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
-                            <li class="nav-item">
-                                <a class="nav-link text-primary fw-bold" asp-area="" asp-controller="Chat" asp-action="Index">Wiadomości</a>
+                            <li class="nav-item me-2">
+                                <a class="nav-link text-primary position-relative" asp-area="" asp-controller="Chat" asp-action="Index">
+                                    <i class="fa-regular fa-comment-dots fs-5"></i> Wiadomości
+                                </a>
                             </li>
-                        }
-                        @if (User.Identity != null && User.Identity.IsAuthenticated)
-                        {
-                            <li class="nav-item">
-                                <span class="nav-link text-dark">Witaj, @User.Identity.Name!</span>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">Wyloguj</a>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark fw-bold d-flex align-items-center gap-2" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center" style="width: 32px; height: 32px;">
+                                        @User.Identity.Name?.Substring(0, 1).ToUpper()
+                                    </div>
+                                    @User.Identity.Name
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2" aria-labelledby="userDropdown">
+                                    <li>
+                                        <a class="dropdown-item text-danger py-2" asp-controller="Account" asp-action="Logout">
+                                            <i class="fa-solid fa-arrow-right-from-bracket me-2"></i> Wyloguj się
+                                        </a>
+                                    </li>
+                                </ul>
                             </li>
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Zaloguj</a>
+                                <a class="nav-link text-dark fw-medium" asp-controller="Account" asp-action="Login">Zaloguj się</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Zarejestruj</a>
+                                <a class="btn btn-primary px-4 rounded-pill shadow-sm" asp-controller="Account" asp-action="Register">Dołącz teraz</a>
                             </li>
                         }
                     </ul>
@@ -70,17 +134,23 @@
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - My_TutorApp_Project - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main role="main" class="container pb-5">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-white border-top py-4 mt-auto">
+        <div class="container d-flex justify-content-between align-items-center text-muted small">
+            <div>
+                &copy; 2026 - <strong>EduConnect</strong> - Projekt Edukacyjny
+            </div>
+            <div>
+                <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-muted mx-2">Prywatność</a>
+                <a asp-area="" asp-controller="Home" asp-action="Changelog" class="text-decoration-none text-muted mx-2">Dziennik Zmian</a>
+            </div>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

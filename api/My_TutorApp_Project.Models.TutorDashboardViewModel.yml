@@ -1,0 +1,652 @@
+### YamlMime:ManagedReference
+items:
+- uid: My_TutorApp_Project.Models.TutorDashboardViewModel
+  commentId: T:My_TutorApp_Project.Models.TutorDashboardViewModel
+  id: TutorDashboardViewModel
+  parent: My_TutorApp_Project.Models
+  children:
+  - My_TutorApp_Project.Models.TutorDashboardViewModel.Appointments
+  - My_TutorApp_Project.Models.TutorDashboardViewModel.Enrollments
+  - My_TutorApp_Project.Models.TutorDashboardViewModel.Materials
+  - My_TutorApp_Project.Models.TutorDashboardViewModel.Subjects
+  langs:
+  - csharp
+  - vb
+  name: TutorDashboardViewModel
+  nameWithType: TutorDashboardViewModel
+  fullName: My_TutorApp_Project.Models.TutorDashboardViewModel
+  type: Class
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: TutorDashboardViewModel
+    path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+    startLine: 6
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: >-
+    A Data Transfer Object (DTO) used to aggregate and deliver data to the Tutor's main dashboard view.
+
+    Acts as a wrapper containing all necessary collections for the tutor's daily operations.
+  example: []
+  syntax:
+    content: public class TutorDashboardViewModel
+    content.vb: Public Class TutorDashboardViewModel
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: My_TutorApp_Project.Models.TutorDashboardViewModel.Subjects
+  commentId: P:My_TutorApp_Project.Models.TutorDashboardViewModel.Subjects
+  id: Subjects
+  parent: My_TutorApp_Project.Models.TutorDashboardViewModel
+  langs:
+  - csharp
+  - vb
+  name: Subjects
+  nameWithType: TutorDashboardViewModel.Subjects
+  fullName: My_TutorApp_Project.Models.TutorDashboardViewModel.Subjects
+  type: Property
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: Subjects
+    path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+    startLine: 11
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: A collection of academic subjects available or assigned to the tutor.
+  example: []
+  syntax:
+    content: public List<Subject> Subjects { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{My_TutorApp_Project.Models.Subject}
+    content.vb: Public Property Subjects As List(Of Subject)
+  overload: My_TutorApp_Project.Models.TutorDashboardViewModel.Subjects*
+- uid: My_TutorApp_Project.Models.TutorDashboardViewModel.Enrollments
+  commentId: P:My_TutorApp_Project.Models.TutorDashboardViewModel.Enrollments
+  id: Enrollments
+  parent: My_TutorApp_Project.Models.TutorDashboardViewModel
+  langs:
+  - csharp
+  - vb
+  name: Enrollments
+  nameWithType: TutorDashboardViewModel.Enrollments
+  fullName: My_TutorApp_Project.Models.TutorDashboardViewModel.Enrollments
+  type: Property
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: Enrollments
+    path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+    startLine: 16
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: A collection of active enrollments representing the tutor's current students and their respective subjects.
+  example: []
+  syntax:
+    content: public List<Enrollment> Enrollments { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{My_TutorApp_Project.Models.Enrollment}
+    content.vb: Public Property Enrollments As List(Of Enrollment)
+  overload: My_TutorApp_Project.Models.TutorDashboardViewModel.Enrollments*
+- uid: My_TutorApp_Project.Models.TutorDashboardViewModel.Appointments
+  commentId: P:My_TutorApp_Project.Models.TutorDashboardViewModel.Appointments
+  id: Appointments
+  parent: My_TutorApp_Project.Models.TutorDashboardViewModel
+  langs:
+  - csharp
+  - vb
+  name: Appointments
+  nameWithType: TutorDashboardViewModel.Appointments
+  fullName: My_TutorApp_Project.Models.TutorDashboardViewModel.Appointments
+  type: Property
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: Appointments
+    path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+    startLine: 21
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: A collection of the tutor's scheduled and past lessons (appointments).
+  example: []
+  syntax:
+    content: public List<Appointment> Appointments { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{My_TutorApp_Project.Models.Appointment}
+    content.vb: Public Property Appointments As List(Of Appointment)
+  overload: My_TutorApp_Project.Models.TutorDashboardViewModel.Appointments*
+- uid: My_TutorApp_Project.Models.TutorDashboardViewModel.Materials
+  commentId: P:My_TutorApp_Project.Models.TutorDashboardViewModel.Materials
+  id: Materials
+  parent: My_TutorApp_Project.Models.TutorDashboardViewModel
+  langs:
+  - csharp
+  - vb
+  name: Materials
+  nameWithType: TutorDashboardViewModel.Materials
+  fullName: My_TutorApp_Project.Models.TutorDashboardViewModel.Materials
+  type: Property
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: Materials
+    path: My-TutorApp-Project/Models/TutorDashboardViewModel.cs
+    startLine: 26
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: A collection of educational materials uploaded and shared by the tutor.
+  example: []
+  syntax:
+    content: public List<Material> Materials { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{My_TutorApp_Project.Models.Material}
+    content.vb: Public Property Materials As List(Of Material)
+  overload: My_TutorApp_Project.Models.TutorDashboardViewModel.Materials*
+references:
+- uid: My_TutorApp_Project.Models
+  commentId: N:My_TutorApp_Project.Models
+  href: My_TutorApp_Project.html
+  name: My_TutorApp_Project.Models
+  nameWithType: My_TutorApp_Project.Models
+  fullName: My_TutorApp_Project.Models
+  spec.csharp:
+  - uid: My_TutorApp_Project
+    name: My_TutorApp_Project
+    href: My_TutorApp_Project.html
+  - name: .
+  - uid: My_TutorApp_Project.Models
+    name: Models
+    href: My_TutorApp_Project.Models.html
+  spec.vb:
+  - uid: My_TutorApp_Project
+    name: My_TutorApp_Project
+    href: My_TutorApp_Project.html
+  - name: .
+  - uid: My_TutorApp_Project.Models
+    name: Models
+    href: My_TutorApp_Project.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: My_TutorApp_Project.Models.TutorDashboardViewModel.Subjects*
+  commentId: Overload:My_TutorApp_Project.Models.TutorDashboardViewModel.Subjects
+  href: My_TutorApp_Project.Models.TutorDashboardViewModel.html#My_TutorApp_Project_Models_TutorDashboardViewModel_Subjects
+  name: Subjects
+  nameWithType: TutorDashboardViewModel.Subjects
+  fullName: My_TutorApp_Project.Models.TutorDashboardViewModel.Subjects
+- uid: System.Collections.Generic.List{My_TutorApp_Project.Models.Subject}
+  commentId: T:System.Collections.Generic.List{My_TutorApp_Project.Models.Subject}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<Subject>
+  nameWithType: List<Subject>
+  fullName: System.Collections.Generic.List<My_TutorApp_Project.Models.Subject>
+  nameWithType.vb: List(Of Subject)
+  fullName.vb: System.Collections.Generic.List(Of My_TutorApp_Project.Models.Subject)
+  name.vb: List(Of Subject)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: My_TutorApp_Project.Models.Subject
+    name: Subject
+    href: My_TutorApp_Project.Models.Subject.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: My_TutorApp_Project.Models.Subject
+    name: Subject
+    href: My_TutorApp_Project.Models.Subject.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: My_TutorApp_Project.Models.TutorDashboardViewModel.Enrollments*
+  commentId: Overload:My_TutorApp_Project.Models.TutorDashboardViewModel.Enrollments
+  href: My_TutorApp_Project.Models.TutorDashboardViewModel.html#My_TutorApp_Project_Models_TutorDashboardViewModel_Enrollments
+  name: Enrollments
+  nameWithType: TutorDashboardViewModel.Enrollments
+  fullName: My_TutorApp_Project.Models.TutorDashboardViewModel.Enrollments
+- uid: System.Collections.Generic.List{My_TutorApp_Project.Models.Enrollment}
+  commentId: T:System.Collections.Generic.List{My_TutorApp_Project.Models.Enrollment}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<Enrollment>
+  nameWithType: List<Enrollment>
+  fullName: System.Collections.Generic.List<My_TutorApp_Project.Models.Enrollment>
+  nameWithType.vb: List(Of Enrollment)
+  fullName.vb: System.Collections.Generic.List(Of My_TutorApp_Project.Models.Enrollment)
+  name.vb: List(Of Enrollment)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: My_TutorApp_Project.Models.Enrollment
+    name: Enrollment
+    href: My_TutorApp_Project.Models.Enrollment.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: My_TutorApp_Project.Models.Enrollment
+    name: Enrollment
+    href: My_TutorApp_Project.Models.Enrollment.html
+  - name: )
+- uid: My_TutorApp_Project.Models.TutorDashboardViewModel.Appointments*
+  commentId: Overload:My_TutorApp_Project.Models.TutorDashboardViewModel.Appointments
+  href: My_TutorApp_Project.Models.TutorDashboardViewModel.html#My_TutorApp_Project_Models_TutorDashboardViewModel_Appointments
+  name: Appointments
+  nameWithType: TutorDashboardViewModel.Appointments
+  fullName: My_TutorApp_Project.Models.TutorDashboardViewModel.Appointments
+- uid: System.Collections.Generic.List{My_TutorApp_Project.Models.Appointment}
+  commentId: T:System.Collections.Generic.List{My_TutorApp_Project.Models.Appointment}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<Appointment>
+  nameWithType: List<Appointment>
+  fullName: System.Collections.Generic.List<My_TutorApp_Project.Models.Appointment>
+  nameWithType.vb: List(Of Appointment)
+  fullName.vb: System.Collections.Generic.List(Of My_TutorApp_Project.Models.Appointment)
+  name.vb: List(Of Appointment)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: My_TutorApp_Project.Models.Appointment
+    name: Appointment
+    href: My_TutorApp_Project.Models.Appointment.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: My_TutorApp_Project.Models.Appointment
+    name: Appointment
+    href: My_TutorApp_Project.Models.Appointment.html
+  - name: )
+- uid: My_TutorApp_Project.Models.TutorDashboardViewModel.Materials*
+  commentId: Overload:My_TutorApp_Project.Models.TutorDashboardViewModel.Materials
+  href: My_TutorApp_Project.Models.TutorDashboardViewModel.html#My_TutorApp_Project_Models_TutorDashboardViewModel_Materials
+  name: Materials
+  nameWithType: TutorDashboardViewModel.Materials
+  fullName: My_TutorApp_Project.Models.TutorDashboardViewModel.Materials
+- uid: System.Collections.Generic.List{My_TutorApp_Project.Models.Material}
+  commentId: T:System.Collections.Generic.List{My_TutorApp_Project.Models.Material}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<Material>
+  nameWithType: List<Material>
+  fullName: System.Collections.Generic.List<My_TutorApp_Project.Models.Material>
+  nameWithType.vb: List(Of Material)
+  fullName.vb: System.Collections.Generic.List(Of My_TutorApp_Project.Models.Material)
+  name.vb: List(Of Material)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: My_TutorApp_Project.Models.Material
+    name: Material
+    href: My_TutorApp_Project.Models.Material.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: My_TutorApp_Project.Models.Material
+    name: Material
+    href: My_TutorApp_Project.Models.Material.html
+  - name: )

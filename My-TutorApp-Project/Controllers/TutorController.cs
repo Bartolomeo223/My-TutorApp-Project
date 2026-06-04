@@ -9,16 +9,28 @@ using System.Text;
 
 namespace My_TutorApp_Project.Controllers
 {
+    /// <summary>
+    /// Manages the core operations for users authenticated under the "Tutor" role.
+    /// Responsibilities include managing students, scheduling appointments, sharing materials, and grading.
+    /// </summary>
     [Authorize(Roles = "Tutor")] //Only for tutors
     public class TutorController : Controller
     {
         private readonly ApplicationDbContext _context;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TutorController"/> class.
+        /// </summary>
+        /// <param name="context">The database context used for entity operations.</param>
         public TutorController(ApplicationDbContext context)
         {
             _context = context;
         }
 
+        /// <summary>
+        /// Renders the tutor's dashboard, displaying subjects, enrolled students, upcoming appointments, and shared materials.
+        /// </summary>
+        /// <returns>An <see cref="IActionResult"/> rendering the Index view with a <see cref="TutorDashboardViewModel"/>.</returns>
         //Dashboard
         public async Task<IActionResult> Index()
         {
@@ -50,6 +62,11 @@ namespace My_TutorApp_Project.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Creates a new academic subject and adds it to the database.
+        /// </summary>
+        /// <param name="subjectName">The name of the subject to be added.</param>
+        /// <returns>A redirection to the tutor dashboard.</returns>
         //Add Subject
         [HttpPost]
         public async Task<IActionResult> AddSubject(string subjectName)
@@ -63,6 +80,10 @@ namespace My_TutorApp_Project.Controllers
             return RedirectToAction("Index");
         }
 
+        /// <summary>
+        /// Displays the form for registering a new student and creating an enrollment record.
+        /// </summary>
+        /// <returns>An <see cref="IActionResult"/> rendering the AddStudent view populated with available subjects.</returns>
         //Add Student - GET
         [HttpGet]
         public async Task<IActionResult> AddStudent()
@@ -74,6 +95,12 @@ namespace My_TutorApp_Project.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Processes the submission of the student registration form.
+        /// If the student does not exist, a new user account is created. Subsequently, the student is enrolled in the specified subject under the current tutor.
+        /// </summary>
+        /// <param name="model">The data model containing student details and the chosen subject.</param>
+        /// <returns>A redirection to the dashboard on success, or re-renders the form if validation fails.</returns>
         [HttpPost]
         public async Task<IActionResult> AddStudent(AddStudentViewModel model)
         {
@@ -117,6 +144,10 @@ namespace My_TutorApp_Project.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Displays the form for scheduling a new lesson (appointment).
+        /// </summary>
+        /// <returns>An <see cref="IActionResult"/> rendering the ScheduleAppointment view with the tutor's students and subjects.</returns>
         //Appointment planning (GET)
         [HttpGet]
         public async Task<IActionResult> ScheduleAppointment()
@@ -142,6 +173,11 @@ namespace My_TutorApp_Project.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Processes the appointment scheduling form and saves a new lesson to the database.
+        /// </summary>
+        /// <param name="model">The data model containing details such as start time, selected student, and topic.</param>
+        /// <returns>A redirection to the dashboard on success, or re-renders the form if validation fails.</returns>
         //Appointment planning (POST)
         [HttpPost]
         public async Task<IActionResult> ScheduleAppointment(ScheduleAppointmentViewModel model)
@@ -179,6 +215,11 @@ namespace My_TutorApp_Project.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Displays the form allowing a tutor to provide feedback and a grade for a scheduled lesson.
+        /// </summary>
+        /// <param name="id">The unique identifier of the appointment.</param>
+        /// <returns>An <see cref="IActionResult"/> rendering the CompleteLesson view, or NotFound if the appointment is invalid.</returns>
         //Closing lesson GET
         [HttpGet]
         public async Task<IActionResult> CompleteLesson(int id)
@@ -203,6 +244,11 @@ namespace My_TutorApp_Project.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Updates the appointment status to Completed and saves the tutor's grade and notes.
+        /// </summary>
+        /// <param name="model">The data model containing the submitted grade and optional notes.</param>
+        /// <returns>A redirection to the dashboard on success, or re-renders the form if validation fails.</returns>
         //Closing lesson POST
         [HttpPost]
         public async Task<IActionResult> CompleteLesson(CompleteLessonViewModel model)
@@ -226,6 +272,10 @@ namespace My_TutorApp_Project.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Displays the form to add an educational material (e.g., external link) assigned to a subject.
+        /// </summary>
+        /// <returns>An <see cref="IActionResult"/> rendering the AddMaterial view with the tutor's enrolled subjects.</returns>
         //Add Material GET
         [HttpGet]
         public async Task<IActionResult> AddMaterial()
@@ -246,6 +296,11 @@ namespace My_TutorApp_Project.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Processes the form submission to add a new educational material into the system.
+        /// </summary>
+        /// <param name="model">The data model containing the URL, title, and selected subject ID.</param>
+        /// <returns>A redirection to the dashboard on success, or re-renders the form if validation fails.</returns>
         [HttpPost]
         public async Task<IActionResult> AddMaterial(AddMaterialViewModel model)
         {
@@ -278,11 +333,20 @@ namespace My_TutorApp_Project.Controllers
         }
 
         //Support methods
+        /// <summary>
+        /// Retrieves the ID of the authenticated user making the HTTP request.
+        /// </summary>
+        /// <returns>The unique integer ID of the tutor.</returns>
         private int GetCurrentUserId()
         {
             return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         }
 
+        /// <summary>
+        /// Creates a SHA256 cryptographic hash of a raw text password.
+        /// </summary>
+        /// <param name="password">The plaintext password.</param>
+        /// <returns>A Base64 encoded string representing the hashed password.</returns>
         private string HashPassword(string password)
         {
             using (var sha256 = SHA256.Create())

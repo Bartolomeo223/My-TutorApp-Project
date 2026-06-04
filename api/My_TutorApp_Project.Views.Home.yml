@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: My_TutorApp_Project.Views.Home
+  commentId: N:My_TutorApp_Project.Views.Home
+  id: My_TutorApp_Project.Views.Home
+  children:
+  - My_TutorApp_Project.Views.Home.ChangelogModel
+  langs:
+  - csharp
+  - vb
+  name: My_TutorApp_Project.Views.Home
+  nameWithType: My_TutorApp_Project.Views.Home
+  fullName: My_TutorApp_Project.Views.Home
+  type: Namespace
+  assemblies:
+  - My-TutorApp-Project
+references:
+- uid: My_TutorApp_Project.Views.Home.ChangelogModel
+  commentId: T:My_TutorApp_Project.Views.Home.ChangelogModel
+  href: My_TutorApp_Project.Views.Home.ChangelogModel.html
+  name: ChangelogModel
+  nameWithType: ChangelogModel
+  fullName: My_TutorApp_Project.Views.Home.ChangelogModel

@@ -1,0 +1,131 @@
+### YamlMime:ManagedReference
+items:
+- uid: My_TutorApp_Project.Models.UserRole
+  commentId: T:My_TutorApp_Project.Models.UserRole
+  id: UserRole
+  parent: My_TutorApp_Project.Models
+  children:
+  - My_TutorApp_Project.Models.UserRole.Student
+  - My_TutorApp_Project.Models.UserRole.Tutor
+  langs:
+  - csharp
+  - vb
+  name: UserRole
+  nameWithType: UserRole
+  fullName: My_TutorApp_Project.Models.UserRole
+  type: Enum
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/UserRole.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: UserRole
+    path: My-TutorApp-Project/Models/UserRole.cs
+    startLine: 6
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: >-
+    Defines the distinct user roles available within the EduConnect platform.
+
+    These roles determine the user's access level, system permissions, and dashboard functionalities.
+  example: []
+  syntax:
+    content: public enum UserRole
+    content.vb: Public Enum UserRole
+- uid: My_TutorApp_Project.Models.UserRole.Tutor
+  commentId: F:My_TutorApp_Project.Models.UserRole.Tutor
+  id: Tutor
+  parent: My_TutorApp_Project.Models.UserRole
+  langs:
+  - csharp
+  - vb
+  name: Tutor
+  nameWithType: UserRole.Tutor
+  fullName: My_TutorApp_Project.Models.UserRole.Tutor
+  type: Field
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/UserRole.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: Tutor
+    path: My-TutorApp-Project/Models/UserRole.cs
+    startLine: 13
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: >-
+    Represents a teacher or instructor. 
+
+    Tutors possess administrative privileges over their subjects, allowing them to enroll students, 
+
+    schedule appointments, assign grades, and share educational materials.
+  example: []
+  syntax:
+    content: Tutor = 0
+    return:
+      type: My_TutorApp_Project.Models.UserRole
+- uid: My_TutorApp_Project.Models.UserRole.Student
+  commentId: F:My_TutorApp_Project.Models.UserRole.Student
+  id: Student
+  parent: My_TutorApp_Project.Models.UserRole
+  langs:
+  - csharp
+  - vb
+  name: Student
+  nameWithType: UserRole.Student
+  fullName: My_TutorApp_Project.Models.UserRole.Student
+  type: Field
+  source:
+    remote:
+      path: My-TutorApp-Project/Models/UserRole.cs
+      branch: main
+      repo: https://github.com/Bartolomeo223/My-TutorApp-Project.git
+    id: Student
+    path: My-TutorApp-Project/Models/UserRole.cs
+    startLine: 20
+  assemblies:
+  - My-TutorApp-Project
+  namespace: My_TutorApp_Project.Models
+  summary: >-
+    Represents a learner.
+
+    Students have restricted access, primarily viewing their personalized schedule, 
+
+    lesson history, grades, and accessing materials shared by their tutors.
+  example: []
+  syntax:
+    content: Student = 1
+    return:
+      type: My_TutorApp_Project.Models.UserRole
+references:
+- uid: My_TutorApp_Project.Models
+  commentId: N:My_TutorApp_Project.Models
+  href: My_TutorApp_Project.html
+  name: My_TutorApp_Project.Models
+  nameWithType: My_TutorApp_Project.Models
+  fullName: My_TutorApp_Project.Models
+  spec.csharp:
+  - uid: My_TutorApp_Project
+    name: My_TutorApp_Project
+    href: My_TutorApp_Project.html
+  - name: .
+  - uid: My_TutorApp_Project.Models
+    name: Models
+    href: My_TutorApp_Project.Models.html
+  spec.vb:
+  - uid: My_TutorApp_Project
+    name: My_TutorApp_Project
+    href: My_TutorApp_Project.html
+  - name: .
+  - uid: My_TutorApp_Project.Models
+    name: Models
+    href: My_TutorApp_Project.Models.html
+- uid: My_TutorApp_Project.Models.UserRole
+  commentId: T:My_TutorApp_Project.Models.UserRole
+  parent: My_TutorApp_Project.Models
+  href: My_TutorApp_Project.Models.UserRole.html
+  name: UserRole
+  nameWithType: UserRole
+  fullName: My_TutorApp_Project.Models.UserRole

@@ -12,7 +12,7 @@
             <a asp-action="Index" class="btn btn-sm btn-outline-light">Powrót do listy</a>
         </div>
         
-        <div class="card-body" style="height: 400px; overflow-y: auto; background-color: #f8f9fa; display: flex; flex-direction: column;">
+        <div class="card-body" id="chat-messages" style="height: 400px; overflow-y: auto; background-color: #f8f9fa; display: flex; flex-direction: column;">
             @if (!Model.Messages.Any())
             {
                 <div class="text-center text-muted mt-auto mb-auto">Brak wiadomości. Napisz coś!</div>
@@ -36,11 +36,63 @@
         </div>
         
         <div class="card-footer bg-white">
-            <form asp-action="SendMessage" method="post" class="d-flex">
+            <form asp-action="SendMessage" method="post" class="d-flex" id="chat-form">
                 <input type="hidden" name="targetUserId" value="@Model.TargetUser.Id" />
-                <input type="text" name="messageContent" class="form-control me-2" placeholder="Napisz wiadomość..." required autocomplete="off" />
+                <input type="text" name="messageContent" id="chat-input" class="form-control me-2" placeholder="Napisz wiadomość..." required autocomplete="off" />
                 <button type="submit" class="btn btn-primary">Wyślij</button>
             </form>
         </div>
     </div>
+    @section Scripts {
+        <script>
+                var chatBox = document.getElementById("chat-messages");
+                var chatForm = document.getElementById("chat-form");
+                var chatInput = document.getElementById("chat-input");
+
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                setInterval(function () {
+                    fetch(window.location.href)
+                        .then(response => response.text())
+                        .then(html => {
+                            var parser = new DOMParser();
+                            var doc = parser.parseFromString(html, 'text/html');
+                            var newChatBox = doc.getElementById('chat-messages');
+                    
+                            if (newChatBox && chatBox.innerHTML !== newChatBox.innerHTML) {
+                                var isAtBottom = chatBox.scrollTop >= (chatBox.scrollHeight - chatBox.clientHeight - 50);
+                        
+                                chatBox.innerHTML = newChatBox.innerHTML;
+                        
+                                if (isAtBottom) {
+                                    chatBox.scrollTop = chatBox.scrollHeight;
+                                }
+                            }
+                        });
+                }, 3000);
+
+                chatForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+            
+                    var formData = new FormData(chatForm);
+            
+                    fetch(chatForm.action, {
+                        method: 'POST',
+                        body: formData
+                    }).then(() => {
+                        chatInput.value = '';
+                
+                        fetch(window.location.href)
+                            .then(response => response.text())
+                            .then(html => {
+                                var parser = new DOMParser();
+                                var doc = parser.parseFromString(html, 'text/html');
+                                chatBox.innerHTML = doc.getElementById('chat-messages').innerHTML;
+                                chatBox.scrollTop = chatBox.scrollHeight;
+                            });
+                    });
+                });
+        </script>
+    }
+
 </div>

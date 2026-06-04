@@ -1,0 +1,113 @@
+### YamlMime:TableOfContent
+items:
+- uid: My_TutorApp_Project.Controllers
+  name: My_TutorApp_Project.Controllers
+  type: Namespace
+  items:
+  - uid: My_TutorApp_Project.Controllers.AccountController
+    name: AccountController
+    type: Class
+  - uid: My_TutorApp_Project.Controllers.ChatController
+    name: ChatController
+    type: Class
+  - uid: My_TutorApp_Project.Controllers.HomeController
+    name: HomeController
+    type: Class
+  - uid: My_TutorApp_Project.Controllers.StudentController
+    name: StudentController
+    type: Class
+  - uid: My_TutorApp_Project.Controllers.TutorController
+    name: TutorController
+    type: Class
+- uid: My_TutorApp_Project.Data
+  name: My_TutorApp_Project.Data
+  type: Namespace
+  items:
+  - uid: My_TutorApp_Project.Data.ApplicationDbContext
+    name: ApplicationDbContext
+    type: Class
+- uid: My_TutorApp_Project.Migrations
+  name: My_TutorApp_Project.Migrations
+  type: Namespace
+  items:
+  - uid: My_TutorApp_Project.Migrations.AddAppointmentStatus
+    name: AddAppointmentStatus
+    type: Class
+  - uid: My_TutorApp_Project.Migrations.AddMaterialsTable
+    name: AddMaterialsTable
+    type: Class
+  - uid: My_TutorApp_Project.Migrations.InitialCreate
+    name: InitialCreate
+    type: Class
+  - uid: My_TutorApp_Project.Migrations.UpdateMaterialsToLinks
+    name: UpdateMaterialsToLinks
+    type: Class
+- uid: My_TutorApp_Project.Models
+  name: My_TutorApp_Project.Models
+  type: Namespace
+  items:
+  - uid: My_TutorApp_Project.Models.AddMaterialViewModel
+    name: AddMaterialViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.AddStudentViewModel
+    name: AddStudentViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.Appointment
+    name: Appointment
+    type: Class
+  - uid: My_TutorApp_Project.Models.AppointmentStatus
+    name: AppointmentStatus
+    type: Enum
+  - uid: My_TutorApp_Project.Models.CompleteLessonViewModel
+    name: CompleteLessonViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.ConversationViewModel
+    name: ConversationViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.Enrollment
+    name: Enrollment
+    type: Class
+  - uid: My_TutorApp_Project.Models.ErrorViewModel
+    name: ErrorViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.InboxViewModel
+    name: InboxViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.LoginViewModel
+    name: LoginViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.Material
+    name: Material
+    type: Class
+  - uid: My_TutorApp_Project.Models.Message
+    name: Message
+    type: Class
+  - uid: My_TutorApp_Project.Models.RegisterViewModel
+    name: RegisterViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.ScheduleAppointmentViewModel
+    name: ScheduleAppointmentViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.StudentDashboardViewModel
+    name: StudentDashboardViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.Subject
+    name: Subject
+    type: Class
+  - uid: My_TutorApp_Project.Models.TutorDashboardViewModel
+    name: TutorDashboardViewModel
+    type: Class
+  - uid: My_TutorApp_Project.Models.User
+    name: User
+    type: Class
+  - uid: My_TutorApp_Project.Models.UserRole
+    name: UserRole
+    type: Enum
+- uid: My_TutorApp_Project.Views.Home
+  name: My_TutorApp_Project.Views.Home
+  type: Namespace
+  items:
+  - uid: My_TutorApp_Project.Views.Home.ChangelogModel
+    name: ChangelogModel
+    type: Class
+memberLayout: SamePage

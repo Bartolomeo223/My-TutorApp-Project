@@ -10,15 +10,27 @@ using System.Text;
 
 namespace My_TutorApp_Project.Controllers
 {
+    /// <summary>
+    /// Manages user authentication and authorization logic, including registration, login, and logout functionalities.
+    /// Handles the creation of secure authentication cookies.
+    /// </summary>
     public class AccountController : Controller
     {
         private readonly ApplicationDbContext _context;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AccountController"/> class.
+        /// </summary>
+        /// <param name="context">The database context required for verifying and creating user credentials.</param>
         public AccountController(ApplicationDbContext context)
         {
             _context = context;
         }
 
+        /// <summary>
+        /// Renders the user registration form.
+        /// </summary>
+        /// <returns>An <see cref="IActionResult"/> rendering the Register view.</returns>
         // Registration
         [HttpGet]
         public IActionResult Register()
@@ -26,6 +38,12 @@ namespace My_TutorApp_Project.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Processes the registration form. Checks for email uniqueness, hashes the provided password, 
+        /// and saves the new user to the database.
+        /// </summary>
+        /// <param name="model">The data model containing the user's personal information and chosen credentials.</param>
+        /// <returns>A redirection to the Login page upon success, or re-renders the registration form with error messages if validation fails.</returns>
         [HttpPost]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
@@ -56,6 +74,10 @@ namespace My_TutorApp_Project.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Renders the user login form.
+        /// </summary>
+        /// <returns>An <see cref="IActionResult"/> rendering the Login view.</returns>
         // Login
         [HttpGet]
         public IActionResult Login()
@@ -63,6 +85,15 @@ namespace My_TutorApp_Project.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Processes the login credentials. If verified, creates an authentication cookie containing user claims 
+        /// and intelligently redirects the user based on their assigned role (Tutor or Student).
+        /// </summary>
+        /// <param name="model">The data model containing the user's email and plaintext password.</param>
+        /// <returns>
+        /// A redirection to the appropriate Role Dashboard upon successful authentication. 
+        /// If authentication fails, re-renders the Login view with an error message.
+        /// </returns>
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
@@ -90,7 +121,16 @@ namespace My_TutorApp_Project.Controllers
                     // User login
                     await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
-                    return RedirectToAction("Index", "Home"); // After login to the homepage
+                    if (user.Role.ToString() == "Tutor")
+                    {
+                        return RedirectToAction("Index", "Tutor");
+                    }
+                    else if (user.Role.ToString() == "Student")
+                    {
+                        return RedirectToAction("Index", "Student");
+                    }
+
+                    return RedirectToAction("Index", "Home");
                 }
 
                 ModelState.AddModelError("", "Nieprawidłowy email lub hasło.");
@@ -98,6 +138,10 @@ namespace My_TutorApp_Project.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Logs the user out by invalidating and destroying the authentication cookie.
+        /// </summary>
+        /// <returns>A redirection to the Login page.</returns>
         // Logout
         public async Task<IActionResult> Logout()
         {
@@ -105,6 +149,14 @@ namespace My_TutorApp_Project.Controllers
             return RedirectToAction("Login");
         }
 
+        /// <summary>
+        /// Cryptographically hashes a plaintext password using the SHA-256 algorithm.
+        /// </summary>
+        /// <param name="password">The plaintext password to be hashed.</param>
+        /// <returns>A Base64 encoded string representing the cryptographic hash.</returns>
+        /// <remarks>
+        /// Note: While SHA-256 is strong, for enterprise-grade applications, algorithms involving salting and multiple iterations (like BCrypt or PBKDF2) are generally recommended.
+        /// </remarks>
         // Support method for hashing password
         private string HashPassword(string password)
         {
