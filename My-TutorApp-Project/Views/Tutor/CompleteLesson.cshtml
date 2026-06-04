@@ -3,24 +3,44 @@
     ViewData["Title"] = "Podsumuj Lekcję";
 }
 
-<div class="row justify-content-center mt-4">
-    <div class="col-md-6">
-        <div class="card shadow border-success">
-            <div class="card-header bg-success text-white">
-                <h4 class="mb-0">Podsumowanie zajęć</h4>
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-11 col-sm-10 col-md-8 col-lg-6">
+        
+        <div class="text-center mb-4">
+            <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex justify-content-center align-items-center mb-3" style="width: 60px; height: 60px;">
+                <i class="fa-solid fa-clipboard-check fs-3"></i>
             </div>
-            <div class="card-body">
-                <p class="text-muted mb-4">
-                    Uczeń: <strong>@Model.StudentName</strong><br />
-                    Przedmiot: <strong>@Model.SubjectName</strong>
-                </p>
+            <h2 class="fw-bold mb-1">Podsumuj Lekcję</h2>
+            <p class="text-muted small">Zakończ spotkanie, wystaw ocenę i przekaż uczniowi informację zwrotną.</p>
+        </div>
 
-                <form asp-action="CompleteLesson" method="post">
-                    <input type="hidden" asp-for="AppointmentId" />
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+            
+            <div class="bg-light rounded-3 p-3 mb-4 d-flex justify-content-between align-items-center border">
+                <div>
+                    <small class="text-muted d-block" style="line-height: 1;">Uczeń</small>
+                    <strong class="text-dark"><i class="fa-solid fa-user-graduate text-primary me-1 mt-2"></i> @Model.StudentName</strong>
+                </div>
+                <div class="text-end">
+                    <small class="text-muted d-block mb-1" style="line-height: 1;">Przedmiot</small>
+                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">@Model.SubjectName</span>
+                </div>
+            </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Grade" class="form-label">Ocena (Opcjonalnie)</label>
-                        <select asp-for="Grade" class="form-select">
+            <form asp-action="CompleteLesson" method="post">
+                
+                <input type="hidden" asp-for="AppointmentId" />
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 small p-2 mb-4"></div>
+                }
+
+                <div class="mb-4">
+                    <label asp-for="Grade" class="form-label fw-medium text-dark ms-1 small">Ocena (Opcjonalnie)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-star text-warning"></i></span>
+                        <select asp-for="Grade" class="form-select border-start-0 bg-light py-2">
                             <option value="">-- Bez oceny --</option>
                             <option value="6">6 - Celujący</option>
                             <option value="5">5 - Bardzo dobry</option>
@@ -29,19 +49,29 @@
                             <option value="2">2 - Dopuszczający</option>
                             <option value="1">1 - Niedostateczny</option>
                         </select>
-                        <span asp-validation-for="Grade" class="text-danger"></span>
                     </div>
+                    <span asp-validation-for="Grade" class="text-danger small ms-1 d-block mt-1"></span>
+                </div>
 
-                    <div class="mb-3">
-                        <label asp-for="TutorNotes" class="form-label">Notatki z lekcji (Opcjonalnie)</label>
-                        <textarea asp-for="TutorNotes" class="form-control" rows="3" placeholder="Np. Uczeń dobrze opanował materiał. Zadano pracę domową z podręcznika."></textarea>
-                        <span asp-validation-for="TutorNotes" class="text-danger"></span>
+                <div class="form-floating mb-5">
+                    <textarea asp-for="TutorNotes" class="form-control rounded-3 bg-light border-0" style="height: 120px" placeholder="Wpisz notatki..."></textarea>
+                    <label asp-for="TutorNotes">Notatki z lekcji (Opcjonalnie)</label>
+                    <div class="form-text small text-muted ms-1 mt-1">
+                        <i class="fa-regular fa-comment-dots me-1"></i> Te notatki będą widoczne dla ucznia w jego panelu.
                     </div>
-                    
-                    <button type="submit" class="btn btn-success w-100">Zakończ lekcję i zapisz</button>
-                    <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Anuluj</a>
-                </form>
-            </div>
+                    <span asp-validation-for="TutorNotes" class="text-danger small ms-1 d-block mt-1"></span>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success text-white btn-lg w-100 rounded-pill fw-medium shadow-sm">
+                        <i class="fa-solid fa-check-double me-2"></i> Zakończ i zapisz
+                    </button>
+                    <a asp-action="Index" class="btn btn-light btn-lg w-100 rounded-pill fw-medium text-dark border">
+                        Anuluj
+                    </a>
+                </div>
+                
+            </form>
         </div>
     </div>
 </div>

@@ -61,7 +61,7 @@ namespace My_TutorApp_Project.Controllers
                     Name = model.Name,
                     LastName = model.LastName,
                     Email = model.Email,
-                    Role = model.Role, 
+                    Role = model.Role,
                     // Using hashing SHA256.
                     PasswordHash = HashPassword(model.Password)
                 };

@@ -1,56 +1,115 @@
 ﻿@using System.Security.Claims
 @model My_TutorApp_Project.Models.ConversationViewModel
 @{
-    ViewData["Title"] = "Czat z " + Model.TargetUser.Name;
+    ViewData["Title"] = "Czat: " + Model.TargetUser.Name;
     var currentUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 }
 
-<div class="container mt-4">
-    <div class="card shadow-sm">
-        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Czat: @Model.TargetUser.Name @Model.TargetUser.LastName</h5>
-            <a asp-action="Index" class="btn btn-sm btn-outline-light">Powrót do listy</a>
-        </div>
+<div class="row justify-content-center mt-3 mb-5">
+    <div class="col-lg-8">
         
-        <div class="card-body" id="chat-messages" style="height: 400px; overflow-y: auto; background-color: #f8f9fa; display: flex; flex-direction: column;">
-            @if (!Model.Messages.Any())
-            {
-                <div class="text-center text-muted mt-auto mb-auto">Brak wiadomości. Napisz coś!</div>
-            }
-            else
-            {
-                foreach (var msg in Model.Messages)
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden d-flex flex-column" style="height: 75vh; min-height: 500px; max-height: 800px;">
+            
+            <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center z-1 shadow-sm">
+                <div class="d-flex align-items-center">
+                    <a asp-action="Index" class="btn btn-sm btn-light rounded-circle me-3 d-flex justify-content-center align-items-center" style="width: 36px; height: 36px;">
+                        <i class="fa-solid fa-arrow-left text-secondary"></i>
+                    </a>
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex justify-content-center align-items-center me-3 fw-bold" style="width: 42px; height: 42px;">
+                        @Model.TargetUser.Name.Substring(0, 1)@Model.TargetUser.LastName.Substring(0, 1)
+                    </div>
+                    <div>
+                        <h6 class="mb-0 fw-bold text-dark">@Model.TargetUser.Name @Model.TargetUser.LastName</h6>
+                        <small class="text-success fw-medium"><i class="fa-solid fa-circle me-1" style="font-size: 8px;"></i> Aktywny czat</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body p-4" id="chat-messages" style="overflow-y: auto; background-color: #f8f9fa; display: flex; flex-direction: column;">
+                @if (!Model.Messages.Any())
                 {
-                    bool isMine = msg.SenderId == currentUserId;
-                    
-                    <div class="d-flex mb-3 @(isMine ? "justify-content-end" : "justify-content-start")">
-                        <div class="p-3 rounded-3 shadow-sm @(isMine ? "bg-primary text-white" : "bg-white border")" style="max-width: 75%;">
-                            <div class="mb-1">@msg.Content</div>
-                            <div class="text-end" style="font-size: 0.75rem; opacity: 0.8;">
-                                @msg.SentAt.ToString("HH:mm, dd.MM")
-                            </div>
+                    <div class="text-center text-muted mt-auto mb-auto">
+                        <div class="bg-white rounded-circle d-inline-flex justify-content-center align-items-center shadow-sm mb-3" style="width: 80px; height: 80px;">
+                            <i class="fa-regular fa-paper-plane fs-1 text-primary opacity-50"></i>
                         </div>
+                        <p class="mb-0">To początek Waszej konwersacji.<br />Przywitaj się!</p>
                     </div>
                 }
-            }
-        </div>
-        
-        <div class="card-footer bg-white">
-            <form asp-action="SendMessage" method="post" class="d-flex" id="chat-form">
-                <input type="hidden" name="targetUserId" value="@Model.TargetUser.Id" />
-                <input type="text" name="messageContent" id="chat-input" class="form-control me-2" placeholder="Napisz wiadomość..." required autocomplete="off" />
-                <button type="submit" class="btn btn-primary">Wyślij</button>
-            </form>
+                else
+                {
+                    <div class="mt-auto"></div>
+                    
+                    foreach (var msg in Model.Messages)
+                    {
+                        bool isMine = msg.SenderId == currentUserId;
+                        
+                        <div class="d-flex mb-3 @(isMine ? "justify-content-end" : "justify-content-start")">
+                            <div class="p-3 shadow-sm @(isMine ? "bg-primary text-white" : "bg-white text-dark border")"
+                                 style="max-width: 75%; border-radius: 1.25rem; @(isMine ? "border-bottom-right-radius: 0.25rem;" : "border-bottom-left-radius: 0.25rem;")">
+                                
+                                <div class="mb-1" style="word-wrap: break-word;">@msg.Content</div>
+                                
+                                <div class="text-end" style="font-size: 0.65rem; @(isMine ? "opacity: 0.8;" : "color: #adb5bd;")">
+                                    @msg.SentAt.ToString("HH:mm")
+                                    @if (isMine)
+                                    {
+                                        <i class="fa-solid fa-check-double ms-1"></i>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+            
+            <div class="card-footer bg-white border-top p-3 z-1">
+                <form asp-action="SendMessage" method="post" class="d-flex gap-2" id="chat-form">
+                    <input type="hidden" name="targetUserId" value="@Model.TargetUser.Id" />
+                    
+                    <div class="input-group bg-light rounded-pill border p-1 d-flex align-items-center w-100">
+                        <input type="text" name="messageContent" id="chat-input" class="form-control border-0 bg-transparent shadow-none ms-2" placeholder="Napisz wiadomość..." required autocomplete="off" />
+                        <button type="submit" class="btn btn-primary rounded-circle d-flex justify-content-center align-items-center m-1 shadow-sm" style="width: 38px; height: 38px; flex-shrink: 0;">
+                            <i class="fa-solid fa-paper-plane" style="margin-right: 2px;"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
         </div>
     </div>
     @section Scripts {
         <script>
+                /**
+                 * @@fileoverview Manages the real-time chat interface, including automatic message polling
+                 * and asynchronous (AJAX) message submission without page reloads.
+                 */
+
+                /**
+                 * The DOM container holding the chat messages.
+                 * @@type {HTMLElement}
+                 */
                 var chatBox = document.getElementById("chat-messages");
+
+                /**
+                 * The DOM form element used to send new messages.
+                 * @@type {HTMLFormElement}
+                 */
                 var chatForm = document.getElementById("chat-form");
+
+                /**
+                 * The DOM input field where the user types their message.
+                 * @@type {HTMLInputElement}
+                 */
                 var chatInput = document.getElementById("chat-input");
 
+                // Scroll to the bottom of the chat box on initial load
                 chatBox.scrollTop = chatBox.scrollHeight;
 
+                /**
+                 * Periodically polls the server every 3 seconds to fetch new messages.
+                 * Parses the returned HTML and updates the chat box if there are new messages,
+                 * while elegantly preserving the user's scroll position if they are reading old messages.
+                 */
                 setInterval(function () {
                     fetch(window.location.href)
                         .then(response => response.text())
@@ -58,12 +117,14 @@
                             var parser = new DOMParser();
                             var doc = parser.parseFromString(html, 'text/html');
                             var newChatBox = doc.getElementById('chat-messages');
-                    
+            
                             if (newChatBox && chatBox.innerHTML !== newChatBox.innerHTML) {
+                                // Check if the user is currently at the bottom of the chat
                                 var isAtBottom = chatBox.scrollTop >= (chatBox.scrollHeight - chatBox.clientHeight - 50);
-                        
+                
                                 chatBox.innerHTML = newChatBox.innerHTML;
-                        
+                
+                                // Only auto-scroll to bottom if the user was already at the bottom
                                 if (isAtBottom) {
                                     chatBox.scrollTop = chatBox.scrollHeight;
                                 }
@@ -71,28 +132,36 @@
                         });
                 }, 3000);
 
+                /**
+                 * Intercepts the form submission to send messages asynchronously.
+                 * Prevents the default page reload, submits the data via Fetch API,
+                 * clears the input field, and immediately refreshes the chat window to show the sent message.
+                 * @@param {Event} e - The form submission event triggering the function.
+                 */
                 chatForm.addEventListener("submit", function (e) {
-                    e.preventDefault();
-            
+                    e.preventDefault(); // Prevent standard page reload
+    
                     var formData = new FormData(chatForm);
-            
+    
                     fetch(chatForm.action, {
                         method: 'POST',
                         body: formData
                     }).then(() => {
-                        chatInput.value = '';
-                
+                        chatInput.value = ''; // Clear input field
+        
+                        // Fetch and update the chat immediately after sending
                         fetch(window.location.href)
                             .then(response => response.text())
                             .then(html => {
                                 var parser = new DOMParser();
                                 var doc = parser.parseFromString(html, 'text/html');
                                 chatBox.innerHTML = doc.getElementById('chat-messages').innerHTML;
+                        
+                                // Force scroll to bottom to show the newly sent message
                                 chatBox.scrollTop = chatBox.scrollHeight;
                             });
                     });
                 });
         </script>
     }
-
 </div>

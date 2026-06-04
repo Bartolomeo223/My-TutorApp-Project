@@ -3,39 +3,50 @@
     ViewData["Title"] = "Wiadomości";
 }
 
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow-sm border-primary">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Skrzynka odbiorcza</h4>
-                </div>
-                <div class="card-body p-0">
-                    @if (Model.Contacts.Any())
-                    {
-                        <div class="list-group list-group-flush">
-                            @foreach (var contact in Model.Contacts)
-                            {
-                                <a asp-action="Conversation" asp-route-id="@contact.Id" class="list-group-item list-group-item-action d-flex align-items-center">
-                                    <div class="bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 45px; height: 45px; font-size: 1.2rem;">
+<div class="row justify-content-center mt-4 mb-5">
+    <div class="col-lg-8">
+        
+        <div class="d-flex align-items-center mb-4">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex justify-content-center align-items-center me-3 shadow-sm" style="width: 60px; height: 60px;">
+                <i class="fa-regular fa-comments fs-3"></i>
+            </div>
+            <div>
+                <h2 class="fw-bold mb-0">Wiadomości</h2>
+                <p class="text-muted mb-0">Wybierz kontakt z listy, aby rozpocząć konwersację na żywo.</p>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-body p-0">
+                @if (Model.Contacts.Any())
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var contact in Model.Contacts)
+                        {
+                            <a asp-action="Conversation" asp-route-id="@contact.Id" class="list-group-item list-group-item-action p-4 d-flex align-items-center justify-content-between border-bottom transition-hover">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex justify-content-center align-items-center me-3 fw-bold" style="width: 50px; height: 50px; font-size: 1.1rem;">
                                         @contact.Name.Substring(0, 1)@contact.LastName.Substring(0, 1)
                                     </div>
                                     <div>
-                                        <h6 class="mb-0 fw-bold">@contact.Name @contact.LastName</h6>
-                                        <small class="text-muted">Kliknij, aby otworzyć czat</small>
+                                        <h6 class="mb-0 fw-bold text-dark">@contact.Name @contact.LastName</h6>
+                                        <small class="text-muted"><i class="fa-solid fa-reply me-1 opacity-50"></i> Kliknij, aby otworzyć czat</small>
                                     </div>
-                                </a>
-                            }
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="p-4 text-center text-muted">
-                            Nie masz jeszcze nikogo na liście kontaktów.
-                        </div>
-                    }
-                </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-muted opacity-50"></i>
+                            </a>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-5">
+                        <i class="fa-regular fa-address-book fs-1 mb-3 d-block opacity-50"></i>
+                        Nie masz jeszcze nikogo na liście kontaktów.
+                    </div>
+                }
             </div>
         </div>
+        
     </div>
 </div>

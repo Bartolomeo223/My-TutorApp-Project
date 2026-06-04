@@ -2,111 +2,122 @@
     ViewData["Title"] = "Dziennik Zmian (Changelog)";
 }
 
-<div class="container mt-4">
-    <h2 class="mb-4">Dziennik Zmian <span class="badge bg-success text-wite fs-6 align-middle">v1.6.0</span></h2>
-    <hr />
-
-    <div class="card mb-4 border-success shadow-sm">
-        <div class="card-header bg-success text-white d-flex justify-content-between">
-            <h5 class="mb-0">Wersja 1.6.0 - Wewnętrzny Komunikator</h5>
-            <small>Obecna wersja</small>
-        </div>
-        <div class="card-body">
-            <ul>
-                <li><strong>[Nowość]</strong> Wewnętrzny system wiadomości (Czat) między uczniami i korepetytorami.</li>
-                <li><strong>[Nowość]</strong> Skrzynka odbiorcza z automatycznie generowaną listą kontaktów na podstawie przypisań do przedmiotów.</li>
-                <li><strong>[Interfejs]</strong> Nowoczesny widok konwersacji przypominający popularne komunikatory (dymki czatu).</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="card mb-4 border-success shadow-sm">
-        <div class="card-header bg-light text-muted d-flex justify-content-between">
-            <h5 class="mb-0">Wersja 1.4.0 - Materiały edukacyjne</h5>
-            <small>Zakończone</small>
-        </div>
-        <div class="card-body">
-            <ul>
-                <li><strong>[Nowość]</strong> Dodanie możliwości zamieszczania materiałów eukacyjnych w formie linków</li>
-                <li><strong>[Interfejs]</strong> Wyświetlanie zamieszczonych materiałów korepetytorowi i uczniowi.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="card mb-4 border-success shadow-sm">
-        <div class="card-header bg-light text-muted d-flex justify-content-between">
-            <h5 class="mb-0">Wersja 1.3.5 - Panel Ucznia (Historia)</h5>
-            <small>Zakończone</small>
-        </div>
-        <div class="card-body">
-            <ul>
-                <li><strong>[Nowość]</strong> Podział spotkań ucznia na Nadchodzące i Historię.</li>
-                <li><strong>[Nowość]</strong> Uczeń widzi oceny i notatki z zakończonych zajęć.</li>
-                <li><strong>[Interfejs]</strong> Odświeżony układ prawej kolumny w widoku ucznia.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="card mb-4 border-success shadow-sm">
-        <div class="card-header bg-light text-muted d-flex justify-content-between">
-            <h5 class="mb-0">Wersja 1.3.0 - Oceny i Statusy Zajęć</h5>
-            <small>Zakończone</small>
-        </div>
-        <div class="card-body">
-            <ul>
-                <li><strong>[Nowość]</strong> Dodano możliwość zamykania zaplanowanych lekcji.</li>
-                <li><strong>[Nowość]</strong> System oceniania ucznia (skala 1-6) i dodawania notatek przez korepetytora.</li>
-                <li><strong>[Baza Danych]</strong> Przeprowadzono pierwszą migrację bazy danych, dodając nowe kolumny.</li>
-                <li><strong>[Interfejs]</strong> Dynamiczne odznaki (badges) statusu lekcji w Panelu Głównym.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="card mb-4 border-suuccess shadow-sm">
-        <div class="card-header bg-ligt text-muted d-flex justify-content-between">
-            <h5 class="mb-0">Wersja 1.2.0 - System Spotkań</h5>
-            <small>Zakończone</small>
-        </div>
-        <div class="card-body">
-            <ul>
-                <li><strong>[Nowość]</strong> Dodano system planowania zajęć powiązany z uczniami i przedmiotami.</li>
-                <li><strong>[Nowość]</strong> Dynamiczne wyświetlanie nadchodzących spotkań w Panelu Korepetytora.</li>
-                <li><strong>[Nowość]</strong> Dodano sekcję kalendarza w Panelu Ucznia.</li>
-                <li><strong>[Poprawka]</strong> Optymalizacja zapytań do bazy danych przy pobieraniu list wyboru.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="timeline">
-        <div class="card mb-4 border-primary shadow-sm">
-            <div class="card-header bg-white text-muted d-flex justify-content-between">
-                <h5 class="mb-0">Wersja 1.1.0 - Panel Korepetytora</h5>
-                <small>Zakończono</small>
+<div class="row justify-content-center py-4">
+    <div class="col-lg-10">
+        
+        <div class="text-center mb-5 pb-3 border-bottom">
+            <div class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-3 fw-medium">
+                <i class="fa-solid fa-code-branch me-1"></i> Historia Rozwoju
             </div>
-            <div class="card-body">
-                <ul>
-                    <li><strong>[Nowość]</strong> Dodano <code>TutorController</code> zabezpieczony autoryzacją.</li>
-                    <li><strong>[Nowość]</strong> Dodano możliwość dodawania nowych przedmiotów.</li>
-                    <li><strong>[Nowość]</strong> Dodano mechanizm rejestracji nowych uczniów przez korepetytora.</li>
-                    <li><strong>[Nowość]</strong> Zbudowano stronę główną z szybką nawigacją i Changelogiem.</li>
-                    <li><strong>[Zmiana]</strong> Zaktualizowano pasek nawigacji o dynamiczne linki dla zalogowanych użytkowników.</li>
+            <h1 class="display-5 fw-bold mb-3">Dziennik Zmian</h1>
+            <p class="text-muted lead">Śledź na bieżąco nowości, poprawki i aktualizacje platformy My-TutorApp.</p>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-5 overflow-hidden position-relative" style="border-left: 5px solid #0d6efd !important;">
+            <div class="card-header bg-white border-0 pt-4 pb-0 px-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="fw-bold mb-1 text-primary">Wersja 1.6.0</h4>
+                    <p class="text-muted small mb-0"><i class="fa-solid fa-rocket text-primary me-1"></i> Architektura, Dokumentacja i Nowy UI</p>
+                </div>
+                <span class="badge bg-primary rounded-pill px-3 py-2 shadow-sm">Obecna wersja</span>
+            </div>
+            <div class="card-body px-4 pb-4 pt-3">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3 d-flex align-items-start">
+                        <span class="badge bg-info bg-opacity-10 text-info me-3 mt-1" style="width: 85px;">Interfejs</span>
+                        <span>Kompletnie odświeżony interfejs, nowa typografia (Inter) i szata graficzna całej platformy (My-TutorApp).</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <span class="badge bg-primary bg-opacity-10 text-primary me-3 mt-1" style="width: 85px;">Nowość</span>
+                        <span>Wdrożenie pełnej, branżowej dokumentacji kodu: <strong>DocFX</strong> dla C# oraz <strong>JSDoc</strong> dla JavaScript.</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <span class="badge bg-warning bg-opacity-10 text-warning me-3 mt-1" style="width: 85px;">Poprawka</span>
+                        <span>Ustalenie daty spotkania jest łatwiejsze. Usunięto błąd, przez który nie dało się dodać spotkania.</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <span class="badge bg-warning bg-opacity-10 text-warning me-3 mt-1" style="width: 85px;">Poprawka</span>
+                        <span>Czat pobiera nowe wiadomości asynchronicznie (w tle) i nie wymaga już ręcznego odświeżania strony.</span>
+                    </li>
+                    <li class="d-flex align-items-start">
+                        <span class="badge bg-secondary bg-opacity-10 text-secondary me-3 mt-1" style="width: 85px;">Baza Danych</span>
+                        <span>Zabezpieczenie bazy przed błędami kaskadowego usuwania (<code class="text-secondary">DeleteBehavior.Restrict</code>) dla kluczowych tabel.</span>
+                    </li>
                 </ul>
             </div>
         </div>
 
-        <div class="card mb-4 bg-light text-muted">
-            <div class="card-header d-flex justify-content-between">
-                <h5 class="mb-0">Wersja 1.0.0 - Fundamenty i Autoryzacja</h5>
-                <small>Zakończono</small>
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="border-left: 4px solid #198754 !important;">
+            <div class="card-header bg-white border-0 pt-3 pb-0 px-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-1">Wersja 1.5.0 <span class="fw-normal text-muted fs-6"> - Wewnętrzny Komunikator</span></h5>
+                </div>
+                <span class="badge bg-light text-secondary rounded-pill px-3 border">Zakończone</span>
             </div>
-            <div class="card-body">
-                <ul>
-                    <li><strong>[Architektura]</strong> Skonfigurowano Entity Framework Core 10.0 i bazę LocalDB.</li>
-                    <li><strong>[Modele]</strong> Utworzono encje: User, Subject, Enrollment, Appointment, Material, Message.</li>
-                    <li><strong>[Bezpieczeństwo]</strong> Zaimplementowano Cookie Authentication oraz haszowanie haseł (SHA256).</li>
-                    <li><strong>[Interfejs]</strong> Utworzono formularze rejestracji i logowania.</li>
+            <div class="card-body px-4 pb-4 pt-3">
+                <ul class="list-unstyled mb-0 text-muted">
+                    <li class="mb-2"><i class="fa-solid fa-plus text-success me-2"></i><strong>Nowość:</strong> Wewnętrzny system wiadomości (Czat) między uczniami i korepetytorami.</li>
+                    <li class="mb-2"><i class="fa-solid fa-plus text-success me-2"></i><strong>Nowość:</strong> Skrzynka odbiorcza z automatycznie generowaną listą kontaktów.</li>
+                    <li><i class="fa-solid fa-paint-roller text-info me-2"></i><strong>Interfejs:</strong> Nowoczesny widok konwersacji przypominający popularne komunikatory (dymki czatu).</li>
                 </ul>
             </div>
         </div>
-    </div>
-</div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="border-left: 4px solid #198754 !important;">
+            <div class="card-header bg-white border-0 pt-3 pb-0 px-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-1">Wersja 1.4.0 <span class="fw-normal text-muted fs-6"> - Materiały edukacyjne</span></h5>
+                </div>
+                <span class="badge bg-light text-secondary rounded-pill px-3 border">Zakończone</span>
+            </div>
+            <div class="card-body px-4 pb-4 pt-3">
+                <ul class="list-unstyled mb-0 text-muted">
+                    <li class="mb-2"><i class="fa-solid fa-plus text-success me-2"></i><strong>Nowość:</strong> Dodanie możliwości zamieszczania materiałów edukacyjnych w formie linków.</li>
+                    <li><i class="fa-solid fa-paint-roller text-info me-2"></i><strong>Interfejs:</strong> Wyświetlanie zamieszczonych materiałów korepetytorowi i uczniowi.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="border-left: 4px solid #198754 !important;">
+            <div class="card-header bg-white border-0 pt-3 pb-0 px-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-1">Wersja 1.3.5 <span class="fw-normal text-muted fs-6"> - Panel Ucznia (Historia)</span></h5>
+                </div>
+                <span class="badge bg-light text-secondary rounded-pill px-3 border">Zakończone</span>
+            </div>
+            <div class="card-body px-4 pb-4 pt-3">
+                <ul class="list-unstyled mb-0 text-muted">
+                    <li class="mb-2"><i class="fa-solid fa-plus text-success me-2"></i><strong>Nowość:</strong> Podział spotkań ucznia na Nadchodzące i Historię.</li>
+                    <li class="mb-2"><i class="fa-solid fa-plus text-success me-2"></i><strong>Nowość:</strong> Uczeń widzi oceny i notatki z zakończonych zajęć.</li>
+                    <li><i class="fa-solid fa-paint-roller text-info me-2"></i><strong>Interfejs:</strong> Odświeżony układ prawej kolumny w widoku ucznia.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="border-left: 4px solid #198754 !important;">
+            <div class="card-header bg-white border-0 pt-3 pb-0 px-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-1">Wersja 1.3.0 <span class="fw-normal text-muted fs-6"> - Oceny i Statusy Zajęć</span></h5>
+                </div>
+                <span class="badge bg-light text-secondary rounded-pill px-3 border">Zakończone</span>
+            </div>
+            <div class="card-body px-4 pb-4 pt-3">
+                <ul class="list-unstyled mb-0 text-muted">
+                    <li class="mb-2"><i class="fa-solid fa-plus text-success me-2"></i><strong>Nowość:</strong> Dodano możliwość zamykania zaplanowanych lekcji.</li>
+                    <li class="mb-2"><i class="fa-solid fa-plus text-success me-2"></i><strong>Nowość:</strong> System oceniania ucznia (skala 1-6) i dodawania notatek przez korepetytora.</li>
+                    <li class="mb-2"><i class="fa-solid fa-database text-secondary me-2"></i><strong>Baza Danych:</strong> Przeprowadzono pierwszą migrację bazy danych, dodając nowe kolumny.</li>
+                    <li><i class="fa-solid fa-paint-roller text-info me-2"></i><strong>Interfejs:</strong> Dynamiczne odznaki (badges) statusu lekcji w Panelu Głównym.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="border-left: 4px solid #198754 !important;">
+            <div class="card-header bg-white border-0 pt-3 pb-0 px-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-1">Wersja 1.2.0 <span class="fw-normal text-muted fs-6"> - System Spotkań</span></h5>
+                </div>
+                <span class="badge bg-light text-secondary rounded-pill px-3 border">Zakończone</span>
+            </div>
+            <div class="card-body px-4 pb-4 pt-3">
+                <ul class="list-unstyled mb-0 text-muted">
+                    <li class=" mb

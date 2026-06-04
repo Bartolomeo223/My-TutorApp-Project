@@ -2,46 +2,109 @@
     ViewData["Title"] = "Strona Główna";
 }
 
-<div class="text-center mt-5">
-    <h1 class="display-4 fw-bold text-primary">My_TutorApp</h1>
-    <p class="lead text-muted">Twój nowoczesny system do zarządzania korepetycjami.</p>
-</div>
-
-<div class="row justify-content-center mt-5">
-    <div class="col-md-8">
-        <div class="row text-center g-4">
-            
-            <div class="col-md-6">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h4 class="card-title">Rozpocznij</h4>
-                        <p class="card-text text-muted">Zaloguj się lub utwórz nowe konto, aby zacząć pracę.</p>
-                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary w-100 mb-2">Zaloguj się</a>
-                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary w-100">Zarejestruj się</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h4 class="card-title">Szybka Nawigacja</h4>
-                        <p class="card-text text-muted">Przejdź bezpośrednio do funkcji systemu.</p>
-                        
-                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Tutor"))
-                        {
-                            <a asp-controller="Tutor" asp-action="Index" class="btn btn-success w-100 mb-2">Panel Korepetytora</a>
-                        }
-                        else
-                        {
-                            <button class="btn btn-success w-100 mb-2" disabled>Panel Korepetytora (Wymaga logowania)</button>
-                        }
-                        
-                        <a asp-controller="Home" asp-action="Changelog" class="btn btn-info text-white w-100">Zobacz Changelog</a>
-                    </div>
-                </div>
-            </div>
-
+<div class="row align-items-center py-5 mb-5 mt-4">
+    <div class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-start pe-lg-5">
+        <div class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-3 fw-medium">
+            <i class="fa-solid fa-sparkles me-1"></i> Nowy wymiar edukacji
+        </div>
+        <h1 class="display-3 fw-bold mb-4" style="line-height: 1.15; letter-spacing: -1px;">
+            Twoje <span class="text-primary">korepetycje</span> <br />w jednym miejscu.
+        </h1>
+        <p class="lead text-muted mb-5" style="font-size: 1.15rem; max-width: 500px; margin: 0 auto 0 0;">
+            My-TutorApp to nowoczesna platforma łącząca uczniów i nauczycieli.
+            Zarządzaj grafikiem, wymieniaj materiały i prowadź płynną komunikację na żywo.
+        </p>
+        
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                if (User.IsInRole("Tutor"))
+                {
+                    <a asp-controller="Tutor" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                        <i class="fa-solid fa-chalkboard-user me-2"></i> Przejdź do Panelu
+                    </a>
+                }
+                else if (User.IsInRole("Student"))
+                {
+                    <a asp-controller="Student" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                        <i class="fa-solid fa-book-open-reader me-2"></i> Przejdź do Lekcji
+                    </a>
+                }
+                <a asp-controller="Chat" asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                    <i class="fa-regular fa-message me-2"></i> Otwórz Czat
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                    Dołącz bezpłatnie
+                </a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                    Zaloguj się
+                </a>
+            }
+        </div>
+    </div>
+    
+    <div class="col-lg-6 text-center position-relative d-none d-lg-block">
+        <div class="position-absolute bg-primary bg-opacity-10 rounded-circle w-75 h-75 top-50 start-50 translate-middle" style="z-index: -1;"></div>
+        <div class="py-5">
+            <i class="fa-solid fa-laptop-code text-primary" style="font-size: 14rem; filter: drop-shadow(0 10px 15px rgba(13,110,253,0.2));"></i>
         </div>
     </div>
 </div>
+
+<div class="bg-white rounded-4 shadow-sm border p-4 mb-5 mx-lg-4">
+    <div class="row text-center g-4 divider-vertical-md">
+        <div class="col-md-4">
+            <h3 class="fw-bold text-dark mb-1">99.9%</h3>
+            <p class="text-muted small mb-0 fw-medium">Niezawodność systemu</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="fw-bold text-dark mb-1">24/7</h3>
+            <p class="text-muted small mb-0 fw-medium">Dostęp do materiałów</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="fw-bold text-dark mb-1">Real-time</h3>
+            <p class="text-muted small mb-0 fw-medium">Wiadomości i powiadomienia</p>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mb-5 pt-4">
+    <h2 class="fw-bold mb-3">Dlaczego warto wybrać My-TutorApp?</h2>
+    <p class="text-muted mb-5">Zaprojektowaliśmy system, który oszczędza Twój czas.</p>
+</div>
+
+<div class="row g-4 mb-5 pb-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 transition-hover">
+            <div class="card-body text-center">
+                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex justify-content-center align-items-center mb-4" style="width: 70px; height: 70px;">
+                    <i class="fa-regular fa-calendar-check fs-2"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-3">Zarządzanie Czasem</h5>
+                <p class="card-text text-muted">
+                    Przejrzysty kalendarz spotkań. Jako nauczyciel organizuj swój grafik, a jako uczeń śledź nadchodzące lekcje z wyprzedzeniem.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 transition-hover">
+            <div class="card-body text-center">
+                <div class="bg-info bg-opacity-10 text-info rounded-circle d-inline-flex justify-content-center align-items-center mb-4" style="width: 70px; height: 70px;">
+                    <i class="fa-regular fa-comments fs-2"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-3">Czat na Żywo</h5>
+                <p class="card-text text-muted">
+                    Nie musisz używać zewnętrznych komunikatorów. Błyskawicznie wymieniaj wiadomości z uczniami lub korepetytorami bez opuszczania platformy.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 transition-hover">
+            <div class="card-body text-center">

@@ -39,6 +39,7 @@ namespace My_TutorApp_Project.Models
         /// Determines the access privileges assigned to the newly created account.
         /// Used primarily for demonstration or initial setup purposes.
         /// </summary>
+        //For demonstracion
         public UserRole Role { get; set; }
     }
 }

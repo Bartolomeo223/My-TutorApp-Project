@@ -3,49 +3,69 @@
     ViewData["Title"] = "Dodaj Materiał";
 }
 
-<div class="row justify-content-center mt-4">
-    <div class="col-md-6">
-        <div class="card shadow border-primary">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">Dodaj nowy materiał</h4>
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-11 col-sm-10 col-md-8 col-lg-6">
+        
+        <div class="text-center mb-4">
+            <div class="bg-info bg-opacity-10 text-info rounded-circle d-inline-flex justify-content-center align-items-center mb-3" style="width: 60px; height: 60px;">
+                <i class="fa-solid fa-cloud-arrow-up fs-3"></i>
             </div>
-            <div class="card-body">
-                <form asp-action="AddMaterial" method="post">
-                    
-                    <div class="mb-3">
-                        <label asp-for="SubjectId" class="form-label">Przedmiot</label>
-                        <select asp-for="SubjectId" class="form-select">
+            <h2 class="fw-bold mb-1">Nowy Materiał</h2>
+            <p class="text-muted small">Udostępnij notatki, linki lub zadania swoim uczniom.</p>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+            <form asp-action="AddMaterial" method="post">
+                
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 small p-2 mb-4"></div>
+                }
+
+                <div class="mb-4">
+                    <label asp-for="SubjectId" class="form-label fw-medium text-dark ms-1 small">Przypisz do przedmiotu</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-layer-group text-muted"></i></span>
+                        <select asp-for="SubjectId" class="form-select border-start-0 bg-light py-2">
                             <option value="">-- Wybierz przedmiot --</option>
                             @foreach (var subject in Model.AvailableSubjects)
                             {
                                 <option value="@subject.Id">@subject.Name</option>
                             }
                         </select>
-                        <span asp-validation-for="SubjectId" class="text-danger"></span>
                     </div>
+                    <span asp-validation-for="SubjectId" class="text-danger small ms-1 d-block mt-1"></span>
+                </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Title" class="form-label">Tytuł materiału</label>
-                        <input asp-for="Title" type="text" class="form-control" placeholder="np. Prezentacja: Ułamki cz. 1" />
-                        <span asp-validation-for="Title" class="text-danger"></span>
-                    </div>
+                <div class="form-floating mb-4">
+                    <input asp-for="Title" class="form-control rounded-3 bg-light border-0" placeholder="np. Prezentacja: Ułamki cz. 1" />
+                    <label asp-for="Title">Tytuł materiału</label>
+                    <span asp-validation-for="Title" class="text-danger small ms-1 d-block mt-1"></span>
+                </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Url" class="form-label">Link (URL)</label>
-                        <input asp-for="Url" type="url" class="form-control" placeholder="https://..." />
-                        <span asp-validation-for="Url" class="text-danger"></span>
-                        <div class="form-text">Wklej link do dysku Google, filmu YouTube, Wikipedii itp.</div>
+                <div class="mb-4">
+                    <div class="form-floating">
+                        <input asp-for="Url" type="url" class="form-control rounded-3 bg-light border-0" placeholder="https://..." />
+                        <label asp-for="Url"><i class="fa-solid fa-link text-muted me-1"></i> Link (URL)</label>
                     </div>
+                    <div class="form-text small text-muted ms-1 mt-1">Wklej link do Dysku Google, YouTube, Wikipedii itp.</div>
+                    <span asp-validation-for="Url" class="text-danger small ms-1 d-block mt-0"></span>
+                </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Description" class="form-label">Opis (Opcjonalny)</label>
-                        <textarea asp-for="Description" class="form-control" rows="2" placeholder="Krótki opis, czego dotyczy link..."></textarea>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary w-100">Dodaj materiał</button>
-                    <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Anuluj</a>
-                </form>
-            </div>
+                <div class="form-floating mb-5">
+                    <textarea asp-for="Description" class="form-control rounded-3 bg-light border-0" style="height: 100px" placeholder="Krótki opis..."></textarea>
+                    <label asp-for="Description">Opis (Opcjonalny)</label>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-info text-white btn-lg w-100 rounded-pill fw-medium shadow-sm">
+                        <i class="fa-solid fa-check me-2"></i> Dodaj materiał
+                    </button>
+                    <a asp-action="Index" class="btn btn-light btn-lg w-100 rounded-pill fw-medium text-dark border">
+                        Anuluj
+                    </a>
+                </div>
+            </form>
         </div>
     </div>
 </div>
