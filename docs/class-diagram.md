@@ -1,4 +1,5 @@
-﻿classDiagram
+﻿'''mermaid
+classDiagram
     %% Enums
     class Role {
         <<enumeration>>
@@ -84,3 +85,4 @@
     %% Enum Dependencies
     User ..> Role : uses
     Appointment ..> AppointmentStatus : uses
+'''

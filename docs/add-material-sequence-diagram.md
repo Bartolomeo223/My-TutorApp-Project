@@ -1,4 +1,5 @@
-﻿sequenceDiagram
+﻿'''mermaid
+sequenceDiagram
     autonumber
     actor Tutor as Tutor (User)
     participant Browser as Web Browser
@@ -38,4 +39,5 @@
         Controller-->>Browser: Render AddMaterial View (with validation errors)
         deactivate Controller
         Browser-->>Tutor: Show error messages on form
-    end
+    end 
+'''

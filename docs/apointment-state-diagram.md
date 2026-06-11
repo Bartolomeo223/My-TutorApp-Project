@@ -1,4 +1,5 @@
-﻿stateDiagram-v2
+﻿'''mermaid
+stateDiagram-v2
     direction TB
 
     %% Defining States
@@ -26,3 +27,4 @@
     
     class scheduled stateStyle;
     class completed,cancelled finalStyle;
+'''
