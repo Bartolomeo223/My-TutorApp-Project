@@ -4,7 +4,7 @@
     Student((Student))
 
     %% System Boundary
-    subgraph EduConnect [EduConnect Platform]
+    subgraph My-TutorApp [My-TutorApp Platform]
         direction TB
         
         %% General Use Cases
@@ -27,20 +27,20 @@
 
     %% Relationships for Tutor
     Tutor ===> UC_Auth
-    Tutor ---> UC_TutorDash
-    Tutor ---> UC_ManageSubjects
-    Tutor ---> UC_ManageStudents
-    Tutor ---> UC_Schedule
-    Tutor ---> UC_Complete
-    Tutor ---> UC_ShareMaterials
-    Tutor ---> UC_Chat
+    Tutor --> UC_TutorDash
+    Tutor --> UC_ManageSubjects
+    Tutor --> UC_ManageStudents
+    Tutor --> UC_Schedule
+    Tutor --> UC_Complete
+    Tutor --> UC_ShareMaterials
+    Tutor --> UC_Chat
 
     %% Relationships for Student
     Student ===> UC_Auth
-    Student ---> UC_StudentDash
-    Student ---> UC_ViewHistory
-    Student ---> UC_AccessMaterials
-    Student ---> UC_Chat
+    Student --> UC_StudentDash
+    Student --> UC_ViewHistory
+    Student --> UC_AccessMaterials
+    Student --> UC_Chat
 
     %% Internal Includes/Extends (Optional for better logic)
     UC_Complete -.-> |includes| UC_ViewHistory
@@ -53,4 +53,4 @@
     
     class Tutor,Student actorStyle;
     class UC_Auth,UC_Chat,UC_ManageSubjects,UC_ManageStudents,UC_Schedule,UC_Complete,UC_ShareMaterials,UC_TutorDash,UC_StudentDash,UC_ViewHistory,UC_AccessMaterials useCaseStyle;
-    class EduConnect systemStyle;
+    class My-TutorApp systemStyle;

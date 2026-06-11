@@ -2,7 +2,7 @@
     direction TB
 
     %% Defining States
-    state "DRAFT" as draft <<prototype>>
+    state "DRAFT" as draft
     state "SCHEDULED (Active)" as scheduled
     state "COMPLETED" as completed
     state "CANCELLED" as cancelled

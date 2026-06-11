@@ -59,22 +59,3 @@ Upon launching the application, you will be greeted by the homepage. To start us
 2. From the contact list, he selects his math teacher.
 3. He sends a message: "Mr. XYZ, could you remind me of the trangle area formula?".
 4. The tutor recives and reads the message in the dashboard, replaying in real-time without needing to refresh the page.
-
-## Annotation
-
-**Files:**
-1. Views/Account/Login.cshtml
-2. Views/Account/Register.cshtml
-3. Views/Chat/Conversation.cshtml(excluding Script section)
-4. Views/Chat/Index.cshtml
-5. Views/Home/Changelog.cshtml
-6. Views/Home/Index.cshtml
-7. Views/Shared/Layout.cshtml
-8. Views/Student/Index.cshtml
-9. Views/Tutor/AddMaterial.cshtml
-10. Views/Tutor/AddStudent.cshtml
-11. Views/Tutor/CompleteLesson.cshtml
-12. Views/Tutor/Index.cshtml
-13. Views/Tutor/ScheduleAppointment.cshtml
-
-Were created by Gemini AI from Google.
