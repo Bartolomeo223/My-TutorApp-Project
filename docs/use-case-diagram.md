@@ -1,4 +1,4 @@
-﻿'''mermaid
+﻿<pre><code>'''mermaid
 flowchart LR
     %% Defining Actors (represented as circles)
     Tutor((Tutor))
@@ -55,4 +55,4 @@ flowchart LR
     class Tutor,Student actorStyle;
     class UC_Auth,UC_Chat,UC_ManageSubjects,UC_ManageStudents,UC_Schedule,UC_Complete,UC_ShareMaterials,UC_TutorDash,UC_StudentDash,UC_ViewHistory,UC_AccessMaterials useCaseStyle;
     class My-TutorApp systemStyle;
-'''
+'''</code></pre>

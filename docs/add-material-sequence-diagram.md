@@ -1,4 +1,4 @@
-﻿'''mermaid
+﻿<pre><code>'''mermaid
 sequenceDiagram
     autonumber
     actor Tutor as Tutor (User)
@@ -40,4 +40,4 @@ sequenceDiagram
         deactivate Controller
         Browser-->>Tutor: Show error messages on form
     end 
-'''
+'''</code></pre>

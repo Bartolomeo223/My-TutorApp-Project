@@ -1,4 +1,4 @@
-﻿'''mermaid
+﻿<pre><code>'''mermaid
 stateDiagram-v2
     direction TB
 
@@ -27,4 +27,4 @@ stateDiagram-v2
     
     class scheduled stateStyle;
     class completed,cancelled finalStyle;
-'''
+'''</code></pre>
